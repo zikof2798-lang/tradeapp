@@ -54,6 +54,7 @@
   })();
   function saveList() { lsSet('watchlist.web.v2', list); }
   var ticks = {};
+  var view = 'watch';
 
   // ---------- i18n ----------
   var LANGS = [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français'], ['es', 'Español'], ['de', 'Deutsch'], ['pt', 'Português'], ['it', 'Italiano'], ['tr', 'Türkçe'], ['ru', 'Русский'], ['zh', '中文'], ['hi', 'हिन्दी'], ['id', 'Bahasa Indonesia']];
@@ -71,15 +72,35 @@
     hi: { title: 'बाज़ार', hint: 'हटाने के लिए किसी बाज़ार को देर तक दबाएँ', bannerA: 'फॉरेक्स और सोने की कीमतें देखने के लिए मुफ़्त Twelve Data कुंजी चाहिए।', bannerB: 'अभी जोड़ें', rm: '{n} हटाएँ?', back: '‹ वापस', tl: '╱ रेखा', hl: '― क्षैतिज', rect: '▭ आयत', fib: 'फिबो', undo: '↶ पूर्ववत', clr: '🗑 साफ़ करें', indb: 'ƒx इंडिकेटर', clrQ: 'इस चार्ट के सभी चित्र हटाएँ?', hintH: 'जहाँ रेखा चाहिए वहाँ टैप करें', hintD: 'बनाने के लिए उँगली को एक बिंदु से दूसरे तक खींचें', indT: 'इंडिकेटर', vol: 'वॉल्यूम', addT: 'बाज़ार जोड़ें', addPh: 'ADAUSDT या EUR/USD', addB: 'जोड़ें', crypto: 'क्रिप्टो', fxT: 'फॉरेक्स और धातु (Twelve Data कुंजी ज़रूरी)', exists: 'पहले से सूची में है', needKey: 'पहले सेटिंग्स ⚙ में अपनी Twelve Data कुंजी जोड़ें', added: 'जोड़ा गया ✓', failed: 'विफल: ', setT: 'सेटिंग्स', keyD: 'Twelve Data कुंजी (फॉरेक्स और सोने के लिए)। यह केवल आपके फ़ोन में सहेजी जाती है और सिर्फ़ Twelve Data को भेजी जाती है।', save: 'सहेजें', test: 'जाँचें', del: 'हटाएँ', saved: 'सहेजा गया ✓', deleted: 'हटाया गया', enterKey: 'कुंजी दर्ज करें', keyOk: 'कुंजी काम कर रही है ✓', keyBad: 'कुंजी काम नहीं कर रही', connErr: 'कनेक्शन की समस्या', keyHow: 'मुफ़्त कुंजी के लिए: twelvedata.com/register पर साइन अप करें, फिर Dashboard → API Keys। मुफ़्त प्लान में प्रति मिनट 8 और प्रति दिन 800 अनुरोध मिलते हैं।', upd: '● हर 15 सेकंड में अपडेट', needKeyChart: 'Twelve Data कुंजी ज़रूरी है (होम स्क्रीन पर ⚙)', recon: 'कनेक्शन टूटा... दोबारा जुड़ रहा है', loadErr: 'डेटा लोड नहीं हो सका', langT: 'भाषा', gold: 'सोना', silver: 'चाँदी' },
     id: { title: 'Pasar', hint: 'Tekan lama sebuah pasar untuk menghapusnya', bannerA: 'Untuk melihat harga forex dan emas, Anda perlu kunci Twelve Data gratis.', bannerB: 'Tambahkan sekarang', rm: 'Hapus {n}?', back: '‹ Kembali', tl: '╱ Garis', hl: '― Horizontal', rect: '▭ Kotak', fib: 'Fib', undo: '↶ Urungkan', clr: '🗑 Bersihkan', indb: 'ƒx Indikator', clrQ: 'Hapus semua gambar di grafik ini?', hintH: 'Ketuk di tempat garis yang diinginkan', hintD: 'Seret jari dari satu titik ke titik lain untuk menggambar', indT: 'Indikator', vol: 'Volume', addT: 'Tambah pasar', addPh: 'ADAUSDT  atau  EUR/USD', addB: 'Tambah', crypto: 'Kripto', fxT: 'Forex & logam (perlu kunci Twelve Data)', exists: 'Sudah ada di daftar', needKey: 'Tambahkan dulu kunci Twelve Data di pengaturan ⚙', added: 'Ditambahkan ✓', failed: 'Gagal: ', setT: 'Pengaturan', keyD: 'Kunci Twelve Data (untuk forex dan emas). Hanya disimpan di ponsel Anda dan hanya dikirim ke Twelve Data.', save: 'Simpan', test: 'Uji', del: 'Hapus', saved: 'Tersimpan ✓', deleted: 'Dihapus', enterKey: 'Masukkan kunci', keyOk: 'Kunci berfungsi ✓', keyBad: 'Kunci tidak berfungsi', connErr: 'Masalah koneksi', keyHow: 'Untuk kunci gratis: daftar di twelvedata.com/register, lalu Dashboard → API Keys. Paket gratis mengizinkan 8 permintaan per menit dan 800 per hari.', upd: '● diperbarui tiap 15 dtk', needKeyChart: 'Kunci Twelve Data diperlukan (⚙ di layar utama)', recon: 'Terputus... menyambung ulang', loadErr: 'Gagal memuat data', langT: 'Bahasa', gold: 'Emas', silver: 'Perak' }
   };
+  var T2 = {
+    ar: { tabWatch: 'اللائحة', tabChart: 'الشارت', tabExplore: 'استكشف', tabComm: 'المجتمع', tabMenu: 'القائمة', gain: 'الأكثر ارتفاعاً', lose: 'الأكثر انخفاضاً', soon: 'قريباً', commD: 'بلاصة باش تشارك أفكار التداول مع المتداولين. كتحتاج سيرفر، ولهذا غادي تجي فنسخة جاية.', about: 'حول التطبيق', disc: 'هادشي ماشي نصيحة مالية. الأسعار ممكن تتأخر أو تكون غير دقيقة.', tfT: 'الإطار الزمني', moreT: 'المزيد', resetV: 'إعادة ضبط العرض', addL: 'زيدو للائحة' },
+    en: { tabWatch: 'Watchlist', tabChart: 'Chart', tabExplore: 'Explore', tabComm: 'Community', tabMenu: 'Menu', gain: 'Gainers', lose: 'Losers', soon: 'Coming soon', commD: 'A place to share trading ideas with other traders. It needs a server, so it will come in a later version.', about: 'About', disc: 'Not financial advice. Prices may be delayed or inaccurate.', tfT: 'Timeframe', moreT: 'More', resetV: 'Reset view', addL: 'Add to watchlist' },
+    fr: { tabWatch: 'Liste', tabChart: 'Graphique', tabExplore: 'Explorer', tabComm: 'Communauté', tabMenu: 'Menu', gain: 'Hausses', lose: 'Baisses', soon: 'Bientôt', commD: 'Un espace pour partager des idées de trading avec d’autres traders. Il nécessite un serveur ; il arrivera dans une prochaine version.', about: 'À propos', disc: 'Ceci n’est pas un conseil financier. Les prix peuvent être retardés ou inexacts.', tfT: 'Période', moreT: 'Plus', resetV: 'Réinitialiser la vue', addL: 'Ajouter à la liste' },
+    es: { tabWatch: 'Lista', tabChart: 'Gráfico', tabExplore: 'Explorar', tabComm: 'Comunidad', tabMenu: 'Menú', gain: 'Mayores subidas', lose: 'Mayores bajadas', soon: 'Próximamente', commD: 'Un espacio para compartir ideas de trading con otros traders. Requiere un servidor, así que llegará en una versión futura.', about: 'Acerca de', disc: 'No es asesoramiento financiero. Los precios pueden tener retraso o ser inexactos.', tfT: 'Temporalidad', moreT: 'Más', resetV: 'Restablecer vista', addL: 'Añadir a la lista' },
+    de: { tabWatch: 'Liste', tabChart: 'Chart', tabExplore: 'Entdecken', tabComm: 'Community', tabMenu: 'Menü', gain: 'Gewinner', lose: 'Verlierer', soon: 'Demnächst', commD: 'Ein Ort, um Trading-Ideen mit anderen Tradern zu teilen. Dafür ist ein Server nötig, daher kommt es in einer späteren Version.', about: 'Über', disc: 'Keine Finanzberatung. Kurse können verzögert oder ungenau sein.', tfT: 'Zeitrahmen', moreT: 'Mehr', resetV: 'Ansicht zurücksetzen', addL: 'Zur Liste hinzufügen' },
+    pt: { tabWatch: 'Lista', tabChart: 'Gráfico', tabExplore: 'Explorar', tabComm: 'Comunidade', tabMenu: 'Menu', gain: 'Maiores altas', lose: 'Maiores quedas', soon: 'Em breve', commD: 'Um espaço para compartilhar ideias de trading com outros traders. Precisa de um servidor, então chegará em uma versão futura.', about: 'Sobre', disc: 'Não é aconselhamento financeiro. Os preços podem estar atrasados ou imprecisos.', tfT: 'Período', moreT: 'Mais', resetV: 'Redefinir visualização', addL: 'Adicionar à lista' },
+    it: { tabWatch: 'Lista', tabChart: 'Grafico', tabExplore: 'Esplora', tabComm: 'Community', tabMenu: 'Menu', gain: 'Maggiori rialzi', lose: 'Maggiori ribassi', soon: 'Presto disponibile', commD: 'Uno spazio per condividere idee di trading con altri trader. Richiede un server, quindi arriverà in una versione futura.', about: 'Info', disc: 'Non è consulenza finanziaria. I prezzi possono essere in ritardo o imprecisi.', tfT: 'Intervallo', moreT: 'Altro', resetV: 'Ripristina vista', addL: 'Aggiungi all’elenco' },
+    tr: { tabWatch: 'Liste', tabChart: 'Grafik', tabExplore: 'Keşfet', tabComm: 'Topluluk', tabMenu: 'Menü', gain: 'Yükselenler', lose: 'Düşenler', soon: 'Çok yakında', commD: 'Diğer yatırımcılarla işlem fikirlerini paylaşabileceğiniz bir alan. Sunucu gerektirdiği için sonraki bir sürümde gelecek.', about: 'Hakkında', disc: 'Yatırım tavsiyesi değildir. Fiyatlar gecikmeli veya hatalı olabilir.', tfT: 'Zaman dilimi', moreT: 'Daha fazla', resetV: 'Görünümü sıfırla', addL: 'Listeye ekle' },
+    ru: { tabWatch: 'Список', tabChart: 'График', tabExplore: 'Обзор', tabComm: 'Сообщество', tabMenu: 'Меню', gain: 'Растут', lose: 'Падают', soon: 'Скоро', commD: 'Место, где можно делиться торговыми идеями с другими трейдерами. Нужен сервер, поэтому появится в одной из следующих версий.', about: 'О приложении', disc: 'Не является финансовой рекомендацией. Цены могут быть с задержкой или неточными.', tfT: 'Таймфрейм', moreT: 'Ещё', resetV: 'Сбросить вид', addL: 'Добавить в список' },
+    zh: { tabWatch: '自选', tabChart: '图表', tabExplore: '发现', tabComm: '社区', tabMenu: '菜单', gain: '涨幅榜', lose: '跌幅榜', soon: '即将推出', commD: '与其他交易者分享交易想法的地方。需要服务器，将在后续版本推出。', about: '关于', disc: '不构成投资建议。价格可能有延迟或不准确。', tfT: '周期', moreT: '更多', resetV: '重置视图', addL: '加入自选' },
+    hi: { tabWatch: 'वॉचलिस्ट', tabChart: 'चार्ट', tabExplore: 'एक्सप्लोर', tabComm: 'कम्युनिटी', tabMenu: 'मेन्यू', gain: 'सबसे ज़्यादा बढ़े', lose: 'सबसे ज़्यादा गिरे', soon: 'जल्द आ रहा है', commD: 'दूसरे ट्रेडर्स के साथ ट्रेडिंग आइडिया साझा करने की जगह। इसके लिए सर्वर चाहिए, इसलिए यह आगे के संस्करण में आएगा।', about: 'ऐप के बारे में', disc: 'यह वित्तीय सलाह नहीं है। कीमतें देरी से या गलत हो सकती हैं।', tfT: 'टाइमफ्रेम', moreT: 'और', resetV: 'व्यू रीसेट करें', addL: 'वॉचलिस्ट में जोड़ें' },
+    id: { tabWatch: 'Daftar', tabChart: 'Grafik', tabExplore: 'Jelajah', tabComm: 'Komunitas', tabMenu: 'Menu', gain: 'Naik terbesar', lose: 'Turun terbesar', soon: 'Segera hadir', commD: 'Tempat berbagi ide trading dengan trader lain. Butuh server, jadi akan hadir di versi mendatang.', about: 'Tentang', disc: 'Bukan saran keuangan. Harga bisa terlambat atau tidak akurat.', tfT: 'Kerangka waktu', moreT: 'Lainnya', resetV: 'Atur ulang tampilan', addL: 'Tambah ke daftar' }
+  };
+  Object.keys(T2).forEach(function (k) { for (var j in T2[k]) T[k][j] = T2[k][j]; });
   var LANG = lsGet('lang', 'ar'); if (!T[LANG]) LANG = 'ar';
   function tx(k) { return (T[LANG] && T[LANG][k]) || T.en[k] || k; }
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   function mname(m) { return m.s.indexOf('XAU') === 0 ? tx('gold') : m.s.indexOf('XAG') === 0 ? tx('silver') : m.n; }
   function applyStatic() {
     document.title = 'TradeApp';
-    $('h1').textContent = tx('title'); $('hint').textContent = tx('hint'); $('back').textContent = tx('back');
+    $('h1').textContent = tx('title'); $('hint').textContent = tx('hint');
     $('banner').innerHTML = tx('bannerA') + ' <button id="bannerb">' + tx('bannerB') + '</button>';
-      }
+    $('bannerb').onclick = openSettings;
+    $('t-watch').textContent = tx('tabWatch'); $('t-chart').textContent = tx('tabChart'); $('t-explore').textContent = tx('tabExplore');
+    $('t-community').textContent = tx('tabComm'); $('t-menu').textContent = tx('tabMenu');
+    $('exh').textContent = tx('tabExplore'); $('cmh').textContent = tx('tabComm'); $('mh').textContent = tx('tabMenu');
+    $('soon').textContent = tx('soon'); $('commd').textContent = tx('commD'); $('disc').textContent = tx('disc');
+  }
   function openLang() {
     var h = '<h2>🌐 ' + tx('langT') + '</h2>';
     LANGS.forEach(function (l) { h += '<div class="tg lg" data-l="' + l[0] + '"><span>' + l[1] + '</span><span>' + (l[0] === LANG ? '✓' : '') + '</span></div>'; });
@@ -121,7 +142,7 @@
     });
   }
   var pending = false;
-  function scheduleRender() { if (!pending) { pending = true; requestAnimationFrame(function () { pending = false; if (!cur.m) render(); }); } }
+  function scheduleRender() { if (!pending) { pending = true; requestAnimationFrame(function () { pending = false; if (view === 'watch') render(); }); } }
   function removeMarket(m) { list = list.filter(function (x) { return mk(x) !== mk(m); }); saveList(); render(); connectTickers(); pollForex(); }
 
   var tws = null, tretry = 0, tclosed = false;
@@ -153,7 +174,7 @@
     clearTimeout(fxTimer);
     var fs = list.filter(function (m) { return m.src === 'f'; });
     var key = getKey();
-    if (!fs.length || !key || cur.m || document.hidden) { fxTimer = setTimeout(pollForex, 5000); return; }
+    if (!fs.length || !key || view !== 'watch' || document.hidden) { fxTimer = setTimeout(pollForex, 5000); return; }
     var url = TD + '/quote?symbol=' + fs.map(function (m) { return tdSym(m.s); }).join(',') + '&apikey=' + encodeURIComponent(key);
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.status === 'error' && d.code) { fxMsg = 'Twelve Data: ' + (d.message || d.code); $('err').textContent = fxMsg; return; }
@@ -170,8 +191,6 @@
 
   // ---------- add market / settings sheets ----------
   $('addb').onclick = openAdd;
-  $('setb').onclick = openSettings;
-  $('langb').onclick = openLang;
 
   function chipsHtml(arr, src) {
     return arr.map(function (s) {
@@ -300,13 +319,42 @@
   var cfg = lsGet('ind.cfg.v1', { vol: true, sma: false, ema: false, bb: false, rsi: false, macd: false });
   var INDS = [['vol', tx('vol')], ['sma', 'MA 20'], ['ema', 'EMA 50'], ['bb', 'Bollinger Bands'], ['rsi', 'RSI (14)'], ['macd', 'MACD']];
 
-  function buildTfs() {
-    var box = $('tfs'); box.innerHTML = '';
-    TFS.forEach(function (t) {
-      var b = document.createElement('button'); b.className = 'tb' + (t === cur.tf ? ' on' : ''); b.textContent = t;
-      b.onclick = function () { cur.tf = t; buildTfs(); loadChart(); };
-      box.appendChild(b);
+  var palette = false;
+  function updateHeader() { if (cur.m) { $('symb').textContent = cur.m.l + ' \u25BE'; $('tfb').textContent = cur.tf + ' \u25BE'; } }
+  function openTf() {
+    var h = '<h2>' + tx('tfT') + '</h2>';
+    TFS.forEach(function (t) { h += '<div class="tg tfr" data-t="' + t + '" style="cursor:pointer"><span class="num">' + t + '</span><span>' + (t === cur.tf ? '\u2713' : '') + '</span></div>'; });
+    openSheet(h, function (sh) {
+      sh.querySelectorAll('.tfr').forEach(function (r) { r.onclick = function () { cur.tf = r.dataset.t; closeSheet(); updateHeader(); loadChart(); }; });
     });
+  }
+  function openPick() {
+    var h = '<h2>' + tx('title') + '</h2>';
+    list.forEach(function (m, i) { h += '<div class="tg pk" data-i="' + i + '" style="cursor:pointer"><span class="num">' + m.l + '</span><span>' + (cur.m && mk(cur.m) === mk(m) ? '\u2713' : '') + '</span></div>'; });
+    openSheet(h, function (sh) {
+      sh.querySelectorAll('.pk').forEach(function (r) { r.onclick = function () { var m = list[+r.dataset.i]; location.hash = 'c-' + m.src + '-' + m.s; }; });
+    });
+  }
+  function openMore() {
+    var inList = cur.m && list.some(function (x) { return mk(x) === mk(cur.m); });
+    var rows = [['reset', tx('resetV')], ['clear', tx('clr')]]; if (!inList) rows.push(['add', tx('addL')]);
+    var h = '<h2>' + tx('moreT') + '</h2>';
+    rows.forEach(function (r) { h += '<div class="tg mr" data-a="' + r[0] + '" style="cursor:pointer"><span>' + r[1] + '</span></div>'; });
+    openSheet(h, function (sh) {
+      sh.querySelectorAll('.mr').forEach(function (r) {
+        r.onclick = function () {
+          var a = r.dataset.a; closeSheet();
+          if (a === 'reset') { var n = bars.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 110), to: n + 6 }); }
+          else if (a === 'clear') clearDraw();
+          else if (a === 'add') { list.push(cur.m); saveList(); }
+        };
+      });
+    });
+  }
+  function togglePalette(on) {
+    palette = on; $('tools').style.display = on ? 'flex' : 'none'; $('ibd').classList.toggle('on', on);
+    if (!on && tool) setTool(null);
+    buildTools(); fit();
   }
   var tool = null, TOOLS = [['tl', tx('tl')], ['hl', tx('hl')], ['rect', tx('rect')], ['fib', tx('fib')]];
   function buildTools() {
@@ -315,10 +363,6 @@
       var b = document.createElement('button'); b.className = 'tb' + (tool === t[0] ? ' on' : ''); b.textContent = t[1];
       b.onclick = function () { setTool(tool === t[0] ? null : t[0]); };
       box.appendChild(b);
-    });
-    var sp = document.createElement('span'); sp.className = 'tb sep'; sp.textContent = '|'; box.appendChild(sp);
-    [[tx('undo'), undoDraw], [tx('clr'), clearDraw], [tx('indb'), openInd]].forEach(function (x) {
-      var b = document.createElement('button'); b.className = 'tb'; b.textContent = x[0]; b.onclick = x[1]; box.appendChild(b);
     });
   }
   function setTool(t) {
@@ -343,11 +387,10 @@
     if (chart) return;
     var box = $('c');
     chart = LW.createChart(box, {
-      layout: { background: { type: 'solid', color: '#0b0e14' }, textColor: '#aab2c5', panes: { separatorColor: '#222a38' } },
+      layout: { background: { type: 'solid', color: '#0b0e14' }, textColor: '#aab2c5', attributionLogo: false, panes: { separatorColor: '#222a38' } },
       grid: { vertLines: { color: '#151a24' }, horzLines: { color: '#151a24' } },
       rightPriceScale: { borderColor: '#222a38' },
-      timeScale: { borderColor: '#222a38', timeVisible: true, secondsVisible: false, rightOffset: 6 },
-      attributionLogo: false
+      timeScale: { borderColor: '#222a38', timeVisible: true, secondsVisible: false, rightOffset: 6 }
     });
     candle = chart.addSeries(LW.CandlestickSeries, { upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' }, 0);
     volS = chart.addSeries(LW.HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false }, 0);
@@ -577,7 +620,7 @@
   }
   function frame() {
     raf = requestAnimationFrame(frame);
-    if (!chart || !cur.m) return;
+    if (!chart || view !== 'chart' || !cur.m) return;
     var r = chart.timeScale().getVisibleLogicalRange(), ref = bars.length ? bars[bars.length - 1].close : 1;
     var sig = [r ? r.from.toFixed(2) : 0, r ? r.to.toFixed(2) : 0, candle.priceToCoordinate(ref), candle.priceToCoordinate(ref * 1.01), $('c').clientWidth, $('c').clientHeight, drawings.length, paneH()].join('|');
     if (sig !== lastSig || dirty) { lastSig = sig; dirty = false; redraw(); }
@@ -612,25 +655,86 @@
     ov.addEventListener('pointercancel', end);
   })();
 
-  // ---------- routing (#c-b-BTCUSDT / #c-f-EURUSD) ----------
+  // ---------- explore ----------
+  var exTab = 'gain', exData = null, exAt = 0;
+  function buildSeg() {
+    var box = $('exseg'); box.innerHTML = '';
+    [['gain', tx('gain')], ['lose', tx('lose')], ['vol', tx('vol')]].forEach(function (x) {
+      var b = document.createElement('button'); b.className = 'tb' + (exTab === x[0] ? ' on' : ''); b.textContent = x[1];
+      b.onclick = function () { exTab = x[0]; buildSeg(); renderExplore(); };
+      box.appendChild(b);
+    });
+  }
+  function loadExplore() {
+    buildSeg();
+    if (exData && Date.now() - exAt < 60000) { renderExplore(); return; }
+    $('exl').innerHTML = '<div class="hint">...</div>';
+    fetch(REST + '/api/v3/ticker/24hr').then(function (r) { return r.json(); }).then(function (a) {
+      exData = a.filter(function (x) { return /USDT$/.test(x.symbol) && !/^(USDC|FDUSD|TUSD|BUSD|USDP|EUR|AEUR|DAI|USDE|XUSD|USD1)/.test(x.symbol) && +x.quoteVolume > 2e6; })
+        .map(function (x) { return { s: x.symbol, p: +x.lastPrice, c: +x.priceChangePercent, v: +x.quoteVolume }; });
+      exAt = Date.now(); if (view === 'explore') renderExplore();
+    }).catch(function () { $('exl').innerHTML = '<div class="hint">' + tx('connErr') + '</div>'; });
+  }
+  function renderExplore() {
+    var box = $('exl'); box.innerHTML = ''; if (!exData) return;
+    var arr = exData.slice().sort(function (a, b) { return exTab === 'gain' ? b.c - a.c : exTab === 'lose' ? a.c - b.c : b.v - a.v; }).slice(0, 30);
+    arr.forEach(function (x) {
+      var m = makeMarket('b', x.s), up = x.c >= 0, row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<div><div class="sym num"></div><div class="nm num"></div></div><div><div class="pr num"></div><div class="ch num"></div></div>';
+      row.querySelector('.sym').textContent = m.l;
+      row.querySelector('.nm').textContent = tx('vol') + ' ' + (x.v >= 1e9 ? (x.v / 1e9).toFixed(2) + 'B' : (x.v / 1e6).toFixed(1) + 'M');
+      row.querySelector('.pr').textContent = fmt(x.p);
+      var ch = row.querySelector('.ch'); ch.className = 'ch num ' + (up ? 'up' : 'dn'); ch.textContent = (up ? '+' : '') + x.c.toFixed(2) + '%';
+      row.onclick = function () { location.hash = 'c-b-' + x.s; };
+      box.appendChild(row);
+    });
+  }
+
+  // ---------- menu / about ----------
+  function buildMenu() {
+    var box = $('menul'); box.innerHTML = '';
+    var cl = LANGS.filter(function (l) { return l[0] === LANG; })[0][1];
+    [['🌐', tx('langT'), cl, openLang], ['🔑', tx('setT'), 'Twelve Data', openSettings], ['ℹ️', tx('about'), '', openAbout]].forEach(function (x) {
+      var row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<div class="sym"></div><div class="nm"></div>';
+      row.querySelector('.sym').textContent = x[0] + '  ' + x[1]; row.querySelector('.nm').textContent = x[2];
+      row.onclick = x[3]; box.appendChild(row);
+    });
+  }
+  function openAbout() {
+    openSheet('<h2>' + tx('about') + '</h2><p>TradeApp</p>' +
+      '<p>Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:var(--ac)">TradingView Lightweight Charts™</a><br>Crypto: Binance<br>Forex: Twelve Data</p>' +
+      '<p>' + tx('disc') + '</p>');
+  }
+
+  // ---------- routing (#watch #chart #c-b-BTCUSDT #explore #community #menu) ----------
+  var VIEWS = { watch: 'listv', chart: 'chartv', explore: 'explorev', community: 'commv', menu: 'menuv' };
+  function show(v) {
+    if (view === 'chart' && v !== 'chart') { stopLive(); cancelAnimationFrame(raf); }
+    view = v;
+    Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).style.display = k === v ? 'flex' : 'none'; });
+    document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.t === v); });
+  }
   function route() {
     var h = location.hash.replace('#', ''), m = /^c-([bf])-([A-Z0-9]+)$/.exec(h);
     closeSheet();
-    if (m) {
-      var item = list.filter(function (x) { return x.src === m[1] && x.s === m[2]; })[0] || makeMarket(m[1], m[2]);
-      $('listv').style.display = 'none'; $('chartv').style.display = 'flex';
-      $('ttl').textContent = item.l;
-      ensureChart(); cur.m = item; setTool(null); buildTfs(); buildTools(); fit();
+    if (m || h === 'chart') {
+      var src, sy;
+      if (m) { src = m[1]; sy = m[2]; lsSet('last.m', { src: src, s: sy }); }
+      else { var lm = lsGet('last.m', null) || (list[0] ? { src: list[0].src, s: list[0].s } : { src: 'b', s: 'BTCUSDT' }); src = lm.src; sy = lm.s; }
+      var item = list.filter(function (x) { return x.src === src && x.s === sy; })[0] || makeMarket(src, sy);
+      show('chart'); ensureChart(); cur.m = item; setTool(null); togglePalette(false); updateHeader(); fit();
       cancelAnimationFrame(raf); frame(); loadChart();
-    } else {
-      stopLive(); cur.m = null; cancelAnimationFrame(raf);
-      $('chartv').style.display = 'none'; $('listv').style.display = 'flex';
-      render(); connectTickers(); pollForex();
-    }
+    } else if (h === 'explore') { show('explore'); loadExplore(); }
+    else if (h === 'community') { show('community'); }
+    else if (h === 'menu') { show('menu'); buildMenu(); }
+    else { show('watch'); render(); connectTickers(); pollForex(); }
   }
-  $('back').onclick = function () { if (history.length > 1) history.back(); else location.hash = ''; };
+  document.querySelectorAll('.tab').forEach(function (b) { b.onclick = function () { var t = b.dataset.t; if (location.hash.replace('#', '') === t || (t === 'watch' && !location.hash)) route(); else location.hash = t; }; });
+  $('symb').onclick = openPick; $('tfb').onclick = openTf; $('ibi').onclick = openInd; $('ibm').onclick = openMore;
+  $('ibd').onclick = function () { togglePalette(!palette); }; $('ibu').onclick = undoDraw;
   window.addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && !cur.m) { connectTickers(); pollForex(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && view === 'watch') { connectTickers(); pollForex(); } });
 
   applyStatic(); route();
 })();
