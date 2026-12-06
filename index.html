@@ -69,14 +69,14 @@ button{font-family:inherit}
 <body>
 <div id="app">
   <div id="listv">
-    <div class="hd"><h1>الأسواق</h1><div class="hr"><span class="dot" id="live">● ...</span><button class="ib" id="setb" aria-label="settings">⚙</button><button class="ib" id="addb" aria-label="add">＋</button></div></div>
-    <div class="banner" id="banner">باش تبان أسعار الفوريكس والذهب خاصك مفتاح Twelve Data مجاني. <button id="bannerb">زيدو دابا</button></div>
+    <div class="hd"><h1 id="h1">الأسواق</h1><div class="hr"><span class="dot" id="live">● ...</span><button class="ib" id="langb" aria-label="language">🌐</button><button class="ib" id="setb" aria-label="settings">⚙</button><button class="ib" id="addb" aria-label="add">＋</button></div></div>
+    <div class="banner" id="banner"></div>
     <div class="msg" id="err" style="padding:0 16px;color:var(--dn)"></div>
     <div id="list"></div>
-    <div class="hint">اضغط مطولاً على سوق باش تحيدو</div>
+    <div class="hint" id="hint"></div>
   </div>
   <div id="chartv">
-    <div class="ct"><button class="back" id="back">‹ رجوع</button><div><div class="ttl num" id="ttl"></div><div class="big num" id="big">...</div></div></div>
+    <div class="ct"><button class="back" id="back"></button><div><div class="ttl num" id="ttl"></div><div class="big num" id="big">...</div></div></div>
     <div class="row2" id="tfs"></div>
     <div class="row2" id="tools"></div>
     <div id="hintbar"></div>
@@ -85,6 +85,6 @@ button{font-family:inherit}
 </div>
 <div class="bg" id="bg"><div class="sheet" id="sheet"></div></div>
 <script src="lwc.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
