@@ -170,23 +170,43 @@
 
   // forex prices by polling (Twelve Data)
   var fxTimer = null, fxMsg = '';
+  // Twelve Data free plan = 8 credits/minute: keep a shared budget (also across page reloads)
+  function tdAllow(cost) {
+    var now = Date.now(), log = lsGet('td.log', []).filter(function (x) { return now - x.t < 60000; });
+    var used = log.reduce(function (a, x) { return a + x.c; }, 0);
+    if (used + cost > 7) { lsSet('td.log', log); return false; }
+    log.push({ t: now, c: cost }); lsSet('td.log', log); return true;
+  }
+  function tdWait(cost, tries) {
+    return new Promise(function (res) {
+      (function go(n) { if (tdAllow(cost) || n <= 0) res(); else setTimeout(function () { go(n - 1); }, 4000); })(tries || 15);
+    });
+  }
   function pollForex() {
     clearTimeout(fxTimer);
     var fs = list.filter(function (m) { return m.src === 'f'; });
     var key = getKey();
     if (!fs.length || !key || view !== 'watch' || document.hidden) { fxTimer = setTimeout(pollForex, 5000); return; }
+    var last = lsGet('td.lastq', 0);
+    if (Date.now() - last < 60000) { fxTimer = setTimeout(pollForex, Math.max(2000, 60000 - (Date.now() - last) + 500)); return; }
+    if (!tdAllow(fs.length)) { fxTimer = setTimeout(pollForex, 10000); return; }
+    lsSet('td.lastq', Date.now());
     var url = TD + '/quote?symbol=' + fs.map(function (m) { return tdSym(m.s); }).join(',') + '&apikey=' + encodeURIComponent(key);
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      if (d && d.status === 'error' && d.code) { fxMsg = 'Twelve Data: ' + (d.message || d.code); $('err').textContent = fxMsg; return; }
+      if (d && d.status === 'error' && d.code) {
+        // rate limit: stay silent and retry later; show other errors as they are
+        $('err').textContent = d.code === 429 ? '' : 'Twelve Data: ' + (d.message || d.code);
+        return;
+      }
       $('err').textContent = '';
       var map = (d && d.symbol) ? (function () { var o = {}; o[d.symbol] = d; return o; })() : d;
       fs.forEach(function (m) {
         var q = map[tdSym(m.s)];
         if (q && q.close) ticks['f:' + m.s] = { p: +q.close, c: +q.percent_change || 0 };
-        else if (q && q.status === 'error') $('err').textContent = tdSym(m.s) + ': ' + (q.message || 'error');
+        else if (q && q.status === 'error' && q.code !== 429) $('err').textContent = tdSym(m.s) + ': ' + (q.message || 'error');
       });
       scheduleRender();
-    }).catch(function () {}).then(function () { fxTimer = setTimeout(pollForex, 60000); });
+    }).catch(function () {}).then(function () { fxTimer = setTimeout(pollForex, 30000); });
   }
 
   // ---------- add market / settings sheets ----------
@@ -514,13 +534,13 @@
     } else {
       var key = getKey();
       if (!key) { status(tx('needKeyChart'), 'var(--dn)'); setBars([]); return; }
-      tdSeries(m, tf, 500, key).then(function (arr) {
+      tdWait(1).then(function () { return my === token ? tdSeries(m, tf, 500, key) : []; }).then(function (arr) {
         if (my !== token) return;
         setBars(arr); status(tx('upd'), 'var(--up)');
         (function loop() {
           pollT = setTimeout(function () {
             if (my !== token) return;
-            tdSeries(m, tf, 2, key).then(function (a) { if (my === token) { a.forEach(applyBar); status(tx('upd'), 'var(--up)'); } })
+            (tdAllow(1) ? tdSeries(m, tf, 2, key) : Promise.resolve([])).then(function (a) { if (my === token) { a.forEach(applyBar); status(tx('upd'), 'var(--up)'); } })
               .catch(function (e) { if (my === token) status(String(e.message || e), 'var(--dn)'); }).then(loop);
           }, 15000);
         })();
