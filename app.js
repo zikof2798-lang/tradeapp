@@ -874,7 +874,7 @@
     });
   }
   function openAbout() {
-    openSheet('<h2>' + tx('about') + '</h2><p>TradeApp</p>' +
+    openSheet('<h2>' + tx('about') + '</h2><p style="display:flex;align-items:center;gap:12px"><img src="icon.svg" width="48" height="48" alt=""><b>TradeApp</b></p>' +
       '<p>Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:var(--ac)">TradingView Lightweight Charts™</a><br>Crypto: Binance<br>Forex: Twelve Data<br>Icons: circle-flags (MIT), cryptocurrency-icons (CC0)</p>' +
       '<p>' + tx('disc') + '</p>');
   }
