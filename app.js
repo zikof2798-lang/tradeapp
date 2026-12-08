@@ -120,6 +120,36 @@
   var LANG = lsGet('lang', 'ar'); if (!T[LANG]) LANG = 'ar';
   function tx(k) { return (T[LANG] && T[LANG][k]) || T.en[k] || k; }
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  // ---------- market logos (bundled in /logos: circle-flags MIT, cryptocurrency-icons CC0) ----------
+  var CC = { USD: 'us', EUR: 'european_union', GBP: 'gb', JPY: 'jp', CHF: 'ch', CAD: 'ca', AUD: 'au', NZD: 'nz', MAD: 'ma', CNY: 'cn', CNH: 'cn', HKD: 'hk', SGD: 'sg', SEK: 'se', NOK: 'no', DKK: 'dk', PLN: 'pl', TRY: 'tr', ZAR: 'za', MXN: 'mx', BRL: 'br', INR: 'in', KRW: 'kr', RUB: 'ru', SAR: 'sa', AED: 'ae', EGP: 'eg', HUF: 'hu', CZK: 'cz', ILS: 'il', THB: 'th', IDR: 'id', MYR: 'my', PHP: 'ph', TWD: 'tw', KWD: 'kw', QAR: 'qa', TND: 'tn', DZD: 'dz', NGN: 'ng', KES: 'ke', PKR: 'pk', CLP: 'cl', COP: 'co', ARS: 'ar', BHD: 'bh', OMR: 'om', JOD: 'jo' };
+  function letterBadge(t, cls) {
+    var d = document.createElement('span'); d.className = 'lgt' + (cls ? ' ' + cls : '');
+    var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360;
+    d.style.background = 'hsl(' + h + ',55%,42%)'; d.textContent = t.charAt(0); return d;
+  }
+  function logoImg(src, txt, cls) {
+    var i = document.createElement('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; if (cls) i.className = cls;
+    i.onerror = function () { if (i.parentNode) i.parentNode.replaceChild(letterBadge(txt, cls), i); };
+    return i;
+  }
+  function marketLogo(src, s) {
+    var box = document.createElement('span'); box.className = 'lg';
+    if (src === 'f') {
+      var b = s.slice(0, 3), q = s.slice(3, 6);
+      if (/^X(AU|AG|PT|PD)$/.test(b)) { box.appendChild(logoImg('logos/coins/' + b.toLowerCase() + '.svg', b.slice(1))); return box; }
+      box.className = 'lg pair';
+      box.appendChild(CC[q] ? logoImg('logos/flags/' + CC[q] + '.svg', q, 'q') : letterBadge(q, 'q'));
+      box.appendChild(CC[b] ? logoImg('logos/flags/' + CC[b] + '.svg', b, 'b') : letterBadge(b, 'b'));
+      return box;
+    }
+    var base = s.replace(/(USDT|USDC|FDUSD|BUSD|TUSD|BTC|ETH|BNB)$/, '') || s;
+    box.appendChild(logoImg('logos/coins/' + base.toLowerCase() + '.svg', base));
+    return box;
+  }
+  function withLogo(row, src, s) {
+    var left = row.firstElementChild, wrap = document.createElement('div'); wrap.className = 'lft';
+    row.insertBefore(wrap, left); wrap.appendChild(marketLogo(src, s)); wrap.appendChild(left);
+  }
   function mname(m) { return m.s.indexOf('XAU') === 0 ? tx('gold') : m.s.indexOf('XAG') === 0 ? tx('silver') : m.n; }
   function applyStatic() {
     document.title = 'TradeApp';
@@ -159,6 +189,7 @@
       row.innerHTML = '<div><div class="sym num"></div><div class="nm"></div></div><div><div class="pr num"></div><div class="ch num"></div></div>';
       row.querySelector('.sym').textContent = m.l;
       row.querySelector('.nm').textContent = mname(m);
+      withLogo(row, m.src, m.s);
       row.querySelector('.pr').textContent = t ? fmt(t.p) : '...';
       var ch = row.querySelector('.ch'); ch.className = 'ch num ' + (up ? 'up' : 'dn');
       ch.textContent = t ? (t.c >= 0 ? '+' : '') + t.c.toFixed(2) + '%' : '';
@@ -821,6 +852,7 @@
     arr.forEach(function (x) {
       var m = makeMarket('b', x.s), up = x.c >= 0, row = document.createElement('div'); row.className = 'row';
       row.innerHTML = '<div><div class="sym num"></div><div class="nm num"></div></div><div><div class="pr num"></div><div class="ch num"></div></div>';
+      withLogo(row, 'b', x.s);
       row.querySelector('.sym').textContent = m.l;
       row.querySelector('.nm').textContent = tx('vol') + ' ' + (x.v >= 1e9 ? (x.v / 1e9).toFixed(2) + 'B' : (x.v / 1e6).toFixed(1) + 'M');
       row.querySelector('.pr').textContent = fmt(x.p);
@@ -843,7 +875,7 @@
   }
   function openAbout() {
     openSheet('<h2>' + tx('about') + '</h2><p>TradeApp</p>' +
-      '<p>Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:var(--ac)">TradingView Lightweight Charts™</a><br>Crypto: Binance<br>Forex: Twelve Data</p>' +
+      '<p>Charts: <a href="https://www.tradingview.com/" target="_blank" rel="noopener" style="color:var(--ac)">TradingView Lightweight Charts™</a><br>Crypto: Binance<br>Forex: Twelve Data<br>Icons: circle-flags (MIT), cryptocurrency-icons (CC0)</p>' +
       '<p>' + tx('disc') + '</p>');
   }
 
@@ -926,6 +958,7 @@
         r.querySelector('.sym .num').textContent = it.src === 'f' ? tdSym(it.s) : makeMarket('b', it.s).l;
         r.querySelector('.sym').insertAdjacentHTML('beforeend', '<span class="badge">' + (it.src === 'f' ? (/^X(AU|AG|PT|PD)/.test(it.s) ? 'METAL' : 'FX') : 'CRYPTO') + '</span>');
         r.querySelector('.nm').textContent = nm;
+        r.insertBefore(marketLogo(it.src, it.s), r.firstChild);
         if (it.p != null) {
           r.querySelector('.pr').textContent = fmt(it.p);
           var ch = r.querySelector('.ch'); ch.className = 'ch num ' + (it.c >= 0 ? 'up' : 'dn'); ch.textContent = (it.c >= 0 ? '+' : '') + it.c.toFixed(2) + '%';
