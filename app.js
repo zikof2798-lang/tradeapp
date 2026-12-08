@@ -87,6 +87,21 @@
     id: { tabWatch: 'Daftar', tabChart: 'Grafik', tabExplore: 'Jelajah', tabComm: 'Komunitas', tabMenu: 'Menu', gain: 'Naik terbesar', lose: 'Turun terbesar', soon: 'Segera hadir', commD: 'Tempat berbagi ide trading dengan trader lain. Butuh server, jadi akan hadir di versi mendatang.', about: 'Tentang', disc: 'Bukan saran keuangan. Harga bisa terlambat atau tidak akurat.', tfT: 'Kerangka waktu', moreT: 'Lainnya', resetV: 'Atur ulang tampilan', addL: 'Tambah ke daftar' }
   };
   Object.keys(T2).forEach(function (k) { for (var j in T2[k]) T[k][j] = T2[k][j]; });
+  var T3 = {
+    ar: { srch: 'قلب: BTC، EUR/USD، ذهب...', all: 'الكل', fx: 'فوريكس ومعادن', noRes: 'ما لقيت والو', addCustom: 'زيد {s}', bt: 'الباك تيست', strat: 'الاستراتيجية', s_ma: 'تقاطع المتوسطات', s_rsi: 'RSI (تشبع)', s_macd: 'تقاطع MACD', s_bb: 'Bollinger (ارتداد)', s_brk: 'اختراق القمة/القاع', pFast: 'المتوسط السريع', pSlow: 'المتوسط البطيء', pType: 'النوع', pLen: 'الفترة', pBuy: 'شري تحت', pSell: 'بيع فوق', pDev: 'الانحراف', dir: 'الاتجاه', lo: 'شراء فقط', ls: 'شراء وبيع', cap: 'الرأسمال ($)', size: 'حجم الصفقة (% من الرأسمال)', comm: 'العمولة (% فكل عملية)', sl: 'وقف الخسارة %', tp: 'جني الأرباح %', zero: '0 = بلا', nb: 'عدد الشموع', run: '▶ شغل الباك تيست', net: 'صافي الربح', trades: 'الصفقات', win: 'نسبة الربح', pf: 'عامل الربح', dd: 'أقصى تراجع', avg: 'متوسط الصفقة', bh: 'شري واحتفظ', sum: 'الملخص', tLong: 'شراء', tShort: 'بيع', noTr: 'ما كانت حتى صفقة فهاد الفترة. بدل الإعدادات ولا زيد عدد الشموع.', btNote: 'الدخول والخروج كيكونو فافتتاح الشمعة اللي من بعد الإشارة. النتائج القديمة ما كتضمنش النتائج فالمستقبل.', cd: 'عداد إغلاق الشمعة', eq: 'منحنى الرأسمال', fees: 'العمولات المدفوعة' },
+    en: { srch: 'Search: BTC, EUR/USD, gold...', all: 'All', fx: 'Forex & metals', noRes: 'No results', addCustom: 'Add {s}', bt: 'Backtest', strat: 'Strategy', s_ma: 'MA crossover', s_rsi: 'RSI (overbought/oversold)', s_macd: 'MACD crossover', s_bb: 'Bollinger (reversal)', s_brk: 'High/low breakout', pFast: 'Fast MA', pSlow: 'Slow MA', pType: 'Type', pLen: 'Length', pBuy: 'Buy below', pSell: 'Sell above', pDev: 'Std dev', dir: 'Direction', lo: 'Long only', ls: 'Long & short', cap: 'Capital ($)', size: 'Position size (% of capital)', comm: 'Commission (% per order)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = off', nb: 'Bars of history', run: '▶ Run backtest', net: 'Net profit', trades: 'Trades', win: 'Win rate', pf: 'Profit factor', dd: 'Max drawdown', avg: 'Avg trade', bh: 'Buy & hold', sum: 'Summary', tLong: 'Long', tShort: 'Short', noTr: 'No trades in this period. Change the settings or use more bars.', btNote: 'Entries and exits fill at the open of the bar after the signal. Past results do not guarantee future results.', cd: 'Candle countdown', eq: 'Equity curve', fees: 'Commission paid' },
+    fr: { srch: 'Rechercher : BTC, EUR/USD, or...', all: 'Tous', fx: 'Forex et métaux', noRes: 'Aucun résultat', addCustom: 'Ajouter {s}', bt: 'Backtest', strat: 'Stratégie', s_ma: 'Croisement de moyennes', s_rsi: 'RSI (surachat/survente)', s_macd: 'Croisement MACD', s_bb: 'Bollinger (rebond)', s_brk: 'Cassure plus haut/bas', pFast: 'MM rapide', pSlow: 'MM lente', pType: 'Type', pLen: 'Période', pBuy: 'Acheter sous', pSell: 'Vendre au-dessus', pDev: 'Écart-type', dir: 'Direction', lo: 'Achat seul', ls: 'Achat et vente', cap: 'Capital ($)', size: 'Taille de position (% du capital)', comm: 'Commission (% par ordre)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = désactivé', nb: 'Nombre de bougies', run: '▶ Lancer le backtest', net: 'Profit net', trades: 'Trades', win: 'Taux de réussite', pf: 'Facteur de profit', dd: 'Drawdown max', avg: 'Trade moyen', bh: 'Achat-conservation', sum: 'Résumé', tLong: 'Achat', tShort: 'Vente', noTr: 'Aucun trade sur cette période. Changez les réglages ou utilisez plus de bougies.', btNote: 'Les entrées et sorties s’exécutent à l’ouverture de la bougie suivant le signal. Les résultats passés ne garantissent pas les résultats futurs.', cd: 'Compte à rebours de la bougie', eq: 'Courbe du capital', fees: 'Commissions payées' },
+    es: { srch: 'Buscar: BTC, EUR/USD, oro...', all: 'Todos', fx: 'Forex y metales', noRes: 'Sin resultados', addCustom: 'Añadir {s}', bt: 'Backtest', strat: 'Estrategia', s_ma: 'Cruce de medias', s_rsi: 'RSI (sobrecompra/sobreventa)', s_macd: 'Cruce MACD', s_bb: 'Bollinger (rebote)', s_brk: 'Ruptura de máximos/mínimos', pFast: 'Media rápida', pSlow: 'Media lenta', pType: 'Tipo', pLen: 'Periodo', pBuy: 'Comprar bajo', pSell: 'Vender sobre', pDev: 'Desv. estándar', dir: 'Dirección', lo: 'Solo compras', ls: 'Compras y ventas', cap: 'Capital ($)', size: 'Tamaño de posición (% del capital)', comm: 'Comisión (% por orden)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = desactivado', nb: 'Velas de historial', run: '▶ Ejecutar backtest', net: 'Beneficio neto', trades: 'Operaciones', win: 'Tasa de acierto', pf: 'Factor de beneficio', dd: 'Drawdown máx.', avg: 'Operación media', bh: 'Comprar y mantener', sum: 'Resumen', tLong: 'Compra', tShort: 'Venta', noTr: 'No hubo operaciones en este periodo. Cambia los ajustes o usa más velas.', btNote: 'Las entradas y salidas se ejecutan en la apertura de la vela siguiente a la señal. Los resultados pasados no garantizan resultados futuros.', cd: 'Cuenta atrás de la vela', eq: 'Curva de capital', fees: 'Comisiones pagadas' },
+    de: { srch: 'Suchen: BTC, EUR/USD, Gold...', all: 'Alle', fx: 'Forex & Metalle', noRes: 'Keine Ergebnisse', addCustom: '{s} hinzufügen', bt: 'Backtest', strat: 'Strategie', s_ma: 'MA-Kreuzung', s_rsi: 'RSI (überkauft/überverkauft)', s_macd: 'MACD-Kreuzung', s_bb: 'Bollinger (Umkehr)', s_brk: 'Hoch/Tief-Ausbruch', pFast: 'Schneller MA', pSlow: 'Langsamer MA', pType: 'Typ', pLen: 'Länge', pBuy: 'Kaufen unter', pSell: 'Verkaufen über', pDev: 'Std.-Abw.', dir: 'Richtung', lo: 'Nur Long', ls: 'Long & Short', cap: 'Kapital ($)', size: 'Positionsgröße (% des Kapitals)', comm: 'Gebühr (% pro Order)', sl: 'Stop-Loss %', tp: 'Take-Profit %', zero: '0 = aus', nb: 'Kerzen Historie', run: '▶ Backtest starten', net: 'Nettogewinn', trades: 'Trades', win: 'Trefferquote', pf: 'Profitfaktor', dd: 'Max. Drawdown', avg: 'Ø Trade', bh: 'Kaufen & halten', sum: 'Übersicht', tLong: 'Long', tShort: 'Short', noTr: 'Keine Trades in diesem Zeitraum. Ändere die Einstellungen oder nimm mehr Kerzen.', btNote: 'Ein- und Ausstiege werden zur Eröffnung der Kerze nach dem Signal ausgeführt. Vergangene Ergebnisse garantieren keine zukünftigen.', cd: 'Kerzen-Countdown', eq: 'Kapitalkurve', fees: 'Gezahlte Gebühren' },
+    pt: { srch: 'Buscar: BTC, EUR/USD, ouro...', all: 'Todos', fx: 'Forex e metais', noRes: 'Nenhum resultado', addCustom: 'Adicionar {s}', bt: 'Backtest', strat: 'Estratégia', s_ma: 'Cruzamento de médias', s_rsi: 'RSI (sobrecompra/sobrevenda)', s_macd: 'Cruzamento MACD', s_bb: 'Bollinger (reversão)', s_brk: 'Rompimento de máxima/mínima', pFast: 'Média rápida', pSlow: 'Média lenta', pType: 'Tipo', pLen: 'Período', pBuy: 'Comprar abaixo', pSell: 'Vender acima', pDev: 'Desvio padrão', dir: 'Direção', lo: 'Só compra', ls: 'Compra e venda', cap: 'Capital ($)', size: 'Tamanho da posição (% do capital)', comm: 'Comissão (% por ordem)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = desligado', nb: 'Velas de histórico', run: '▶ Rodar backtest', net: 'Lucro líquido', trades: 'Operações', win: 'Taxa de acerto', pf: 'Fator de lucro', dd: 'Drawdown máx.', avg: 'Operação média', bh: 'Comprar e segurar', sum: 'Resumo', tLong: 'Compra', tShort: 'Venda', noTr: 'Nenhuma operação neste período. Mude os ajustes ou use mais velas.', btNote: 'Entradas e saídas são executadas na abertura da vela após o sinal. Resultados passados não garantem resultados futuros.', cd: 'Contagem regressiva da vela', eq: 'Curva de capital', fees: 'Comissões pagas' },
+    it: { srch: 'Cerca: BTC, EUR/USD, oro...', all: 'Tutti', fx: 'Forex e metalli', noRes: 'Nessun risultato', addCustom: 'Aggiungi {s}', bt: 'Backtest', strat: 'Strategia', s_ma: 'Incrocio medie', s_rsi: 'RSI (ipercomprato/ipervenduto)', s_macd: 'Incrocio MACD', s_bb: 'Bollinger (inversione)', s_brk: 'Rottura massimi/minimi', pFast: 'Media veloce', pSlow: 'Media lenta', pType: 'Tipo', pLen: 'Periodo', pBuy: 'Compra sotto', pSell: 'Vendi sopra', pDev: 'Dev. standard', dir: 'Direzione', lo: 'Solo long', ls: 'Long e short', cap: 'Capitale ($)', size: 'Dimensione posizione (% del capitale)', comm: 'Commissione (% per ordine)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = disattivo', nb: 'Candele di storico', run: '▶ Avvia backtest', net: 'Profitto netto', trades: 'Operazioni', win: 'Percentuale vincente', pf: 'Fattore di profitto', dd: 'Drawdown max', avg: 'Operazione media', bh: 'Compra e tieni', sum: 'Riepilogo', tLong: 'Long', tShort: 'Short', noTr: 'Nessuna operazione in questo periodo. Cambia le impostazioni o usa più candele.', btNote: 'Ingressi e uscite avvengono all’apertura della candela dopo il segnale. I risultati passati non garantiscono quelli futuri.', cd: 'Conto alla rovescia candela', eq: 'Curva del capitale', fees: 'Commissioni pagate' },
+    tr: { srch: 'Ara: BTC, EUR/USD, altın...', all: 'Tümü', fx: 'Forex ve metaller', noRes: 'Sonuç yok', addCustom: '{s} ekle', bt: 'Geriye dönük test', strat: 'Strateji', s_ma: 'Ortalama kesişimi', s_rsi: 'RSI (aşırı alım/satım)', s_macd: 'MACD kesişimi', s_bb: 'Bollinger (dönüş)', s_brk: 'Zirve/dip kırılımı', pFast: 'Hızlı ort.', pSlow: 'Yavaş ort.', pType: 'Tür', pLen: 'Periyot', pBuy: 'Altında al', pSell: 'Üstünde sat', pDev: 'Std. sapma', dir: 'Yön', lo: 'Sadece alış', ls: 'Alış ve satış', cap: 'Sermaye ($)', size: 'Pozisyon büyüklüğü (sermayenin %)', comm: 'Komisyon (emir başına %)', sl: 'Zarar durdur %', tp: 'Kâr al %', zero: '0 = kapalı', nb: 'Geçmiş mum sayısı', run: '▶ Testi çalıştır', net: 'Net kâr', trades: 'İşlemler', win: 'Kazanma oranı', pf: 'Kâr faktörü', dd: 'Maks. düşüş', avg: 'Ort. işlem', bh: 'Al ve tut', sum: 'Özet', tLong: 'Alış', tShort: 'Satış', noTr: 'Bu dönemde işlem yok. Ayarları değiştirin veya daha fazla mum kullanın.', btNote: 'Giriş ve çıkışlar sinyalden sonraki mumun açılışında gerçekleşir. Geçmiş sonuçlar geleceği garanti etmez.', cd: 'Mum geri sayımı', eq: 'Sermaye eğrisi', fees: 'Ödenen komisyon' },
+    ru: { srch: 'Поиск: BTC, EUR/USD, золото...', all: 'Все', fx: 'Форекс и металлы', noRes: 'Ничего не найдено', addCustom: 'Добавить {s}', bt: 'Бэктест', strat: 'Стратегия', s_ma: 'Пересечение средних', s_rsi: 'RSI (перекупленность)', s_macd: 'Пересечение MACD', s_bb: 'Боллинджер (разворот)', s_brk: 'Пробой максимума/минимума', pFast: 'Быстрая MA', pSlow: 'Медленная MA', pType: 'Тип', pLen: 'Период', pBuy: 'Покупать ниже', pSell: 'Продавать выше', pDev: 'Ст. откл.', dir: 'Направление', lo: 'Только лонг', ls: 'Лонг и шорт', cap: 'Капитал ($)', size: 'Размер позиции (% капитала)', comm: 'Комиссия (% за ордер)', sl: 'Стоп-лосс %', tp: 'Тейк-профит %', zero: '0 = выкл.', nb: 'Свечей истории', run: '▶ Запустить бэктест', net: 'Чистая прибыль', trades: 'Сделки', win: 'Доля прибыльных', pf: 'Профит-фактор', dd: 'Макс. просадка', avg: 'Средняя сделка', bh: 'Купить и держать', sum: 'Итоги', tLong: 'Лонг', tShort: 'Шорт', noTr: 'За этот период сделок нет. Измените настройки или возьмите больше свечей.', btNote: 'Входы и выходы исполняются по открытию свечи после сигнала. Прошлые результаты не гарантируют будущих.', cd: 'Отсчёт до закрытия свечи', eq: 'Кривая капитала', fees: 'Уплачено комиссий' },
+    zh: { srch: '搜索：BTC、EUR/USD、黄金…', all: '全部', fx: '外汇与贵金属', noRes: '无结果', addCustom: '添加 {s}', bt: '回测', strat: '策略', s_ma: '均线交叉', s_rsi: 'RSI（超买/超卖）', s_macd: 'MACD 交叉', s_bb: '布林带（反转）', s_brk: '高低点突破', pFast: '快线', pSlow: '慢线', pType: '类型', pLen: '周期', pBuy: '低于买入', pSell: '高于卖出', pDev: '标准差', dir: '方向', lo: '只做多', ls: '多空双向', cap: '本金 ($)', size: '仓位（本金的 %）', comm: '手续费（每笔 %）', sl: '止损 %', tp: '止盈 %', zero: '0 = 关闭', nb: 'K线数量', run: '▶ 开始回测', net: '净利润', trades: '交易次数', win: '胜率', pf: '盈利因子', dd: '最大回撤', avg: '平均每笔', bh: '买入持有', sum: '概览', tLong: '多', tShort: '空', noTr: '此期间没有交易。请调整设置或使用更多K线。', btNote: '开仓和平仓在信号后下一根K线的开盘价成交。过去的结果不代表未来。', cd: 'K线收盘倒计时', eq: '资金曲线', fees: '已付手续费' },
+    hi: { srch: 'खोजें: BTC, EUR/USD, सोना...', all: 'सभी', fx: 'फॉरेक्स और धातु', noRes: 'कोई परिणाम नहीं', addCustom: '{s} जोड़ें', bt: 'बैकटेस्ट', strat: 'रणनीति', s_ma: 'मूविंग एवरेज क्रॉस', s_rsi: 'RSI (ओवरबॉट/ओवरसोल्ड)', s_macd: 'MACD क्रॉस', s_bb: 'बोलिंजर (रिवर्सल)', s_brk: 'हाई/लो ब्रेकआउट', pFast: 'तेज़ MA', pSlow: 'धीमा MA', pType: 'प्रकार', pLen: 'अवधि', pBuy: 'नीचे खरीदें', pSell: 'ऊपर बेचें', pDev: 'मानक विचलन', dir: 'दिशा', lo: 'सिर्फ़ खरीद', ls: 'खरीद और बिक्री', cap: 'पूँजी ($)', size: 'पोज़िशन (पूँजी का %)', comm: 'कमीशन (प्रति ऑर्डर %)', sl: 'स्टॉप लॉस %', tp: 'टेक प्रॉफ़िट %', zero: '0 = बंद', nb: 'कैंडल की संख्या', run: '▶ बैकटेस्ट चलाएँ', net: 'शुद्ध लाभ', trades: 'ट्रेड', win: 'जीत दर', pf: 'प्रॉफ़िट फ़ैक्टर', dd: 'अधिकतम गिरावट', avg: 'औसत ट्रेड', bh: 'खरीदें और रखें', sum: 'सारांश', tLong: 'खरीद', tShort: 'बिक्री', noTr: 'इस अवधि में कोई ट्रेड नहीं। सेटिंग बदलें या ज़्यादा कैंडल लें।', btNote: 'एंट्री और एग्ज़िट सिग्नल के बाद वाली कैंडल के ओपन पर होते हैं। पिछले नतीजे भविष्य की गारंटी नहीं हैं।', cd: 'कैंडल काउंटडाउन', eq: 'पूँजी वक्र', fees: 'चुकाया कमीशन' },
+    id: { srch: 'Cari: BTC, EUR/USD, emas...', all: 'Semua', fx: 'Forex & logam', noRes: 'Tidak ada hasil', addCustom: 'Tambah {s}', bt: 'Backtest', strat: 'Strategi', s_ma: 'Persilangan MA', s_rsi: 'RSI (jenuh beli/jual)', s_macd: 'Persilangan MACD', s_bb: 'Bollinger (pembalikan)', s_brk: 'Breakout tertinggi/terendah', pFast: 'MA cepat', pSlow: 'MA lambat', pType: 'Jenis', pLen: 'Periode', pBuy: 'Beli di bawah', pSell: 'Jual di atas', pDev: 'Std dev', dir: 'Arah', lo: 'Hanya beli', ls: 'Beli & jual', cap: 'Modal ($)', size: 'Ukuran posisi (% modal)', comm: 'Komisi (% per order)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = mati', nb: 'Jumlah candle', run: '▶ Jalankan backtest', net: 'Laba bersih', trades: 'Transaksi', win: 'Rasio menang', pf: 'Profit factor', dd: 'Drawdown maks', avg: 'Rata-rata transaksi', bh: 'Beli & tahan', sum: 'Ringkasan', tLong: 'Beli', tShort: 'Jual', noTr: 'Tidak ada transaksi di periode ini. Ubah pengaturan atau gunakan lebih banyak candle.', btNote: 'Masuk dan keluar dieksekusi di pembukaan candle setelah sinyal. Hasil masa lalu tidak menjamin hasil di masa depan.', cd: 'Hitung mundur candle', eq: 'Kurva modal', fees: 'Komisi dibayar' }
+  };
+  Object.keys(T3).forEach(function (k) { for (var j in T3[k]) T[k][j] = T3[k][j]; });
   var LANG = lsGet('lang', 'ar'); if (!T[LANG]) LANG = 'ar';
   function tx(k) { return (T[LANG] && T[LANG][k]) || T.en[k] || k; }
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
@@ -111,10 +126,10 @@
 
   // ---------- bottom sheet ----------
   function openSheet(html, onOpen) {
-    $('sheet').innerHTML = html; $('bg').style.display = 'flex';
+    $('sheet').className = 'sheet'; $('sheet').innerHTML = html; $('bg').style.display = 'flex';
     if (onOpen) onOpen($('sheet'));
   }
-  function closeSheet() { $('bg').style.display = 'none'; $('sheet').innerHTML = ''; }
+  function closeSheet() { $('bg').style.display = 'none'; $('sheet').innerHTML = ''; $('sheet').className = 'sheet'; }
   $('bg').addEventListener('click', function (e) { if (e.target === $('bg')) closeSheet(); });
 
   // ---------- watchlist ----------
@@ -210,7 +225,7 @@
   }
 
   // ---------- add market / settings sheets ----------
-  $('addb').onclick = openAdd;
+  $('addb').onclick = function () { openSearch('add'); };
 
   function chipsHtml(arr, src) {
     return arr.map(function (s) {
@@ -357,7 +372,7 @@
   }
   function openMore() {
     var inList = cur.m && list.some(function (x) { return mk(x) === mk(cur.m); });
-    var rows = [['reset', tx('resetV')], ['clear', tx('clr')]]; if (!inList) rows.push(['add', tx('addL')]);
+    var rows = [['bt', '🧪 ' + tx('bt')], ['cd', '⏱ ' + tx('cd') + (cdOn ? '  ✓' : '')], ['reset', tx('resetV')], ['clear', tx('clr')]]; if (!inList) rows.push(['add', tx('addL')]);
     var h = '<h2>' + tx('moreT') + '</h2>';
     rows.forEach(function (r) { h += '<div class="tg mr" data-a="' + r[0] + '" style="cursor:pointer"><span>' + r[1] + '</span></div>'; });
     openSheet(h, function (sh) {
@@ -367,6 +382,8 @@
           if (a === 'reset') { var n = bars.length; chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 110), to: n + 6 }); }
           else if (a === 'clear') clearDraw();
           else if (a === 'add') { list.push(cur.m); saveList(); }
+          else if (a === 'bt') openBT();
+          else if (a === 'cd') { cdOn = !cdOn; lsSet('cd.on', cdOn); }
         };
       });
     });
@@ -523,7 +540,7 @@
   function loadChart() {
     stopLive();
     var m = cur.m, tf = cur.tf, my = token; if (!m) return;
-    status('...'); $('big').textContent = '...';
+    status('...'); $('big').textContent = '...'; if (btRes) closeBT();
     drawings = lsGet(dkey(), []); draft = null; dirty = true;
     if (m.src === 'b') {
       fetch(REST + '/api/v3/klines?symbol=' + m.s + '&interval=' + tf + '&limit=500').then(function (r) { return r.json(); }).then(function (d) {
@@ -561,7 +578,7 @@
     var ws = cws = new WebSocket(WS + '/ws/' + m.s.toLowerCase() + '@kline_' + tf);
     ws.onopen = function () { cretry = 0; status('● live', 'var(--up)'); };
     ws.onmessage = function (e) {
-      var k = JSON.parse(e.data).k;
+      var dd = JSON.parse(e.data), k = dd.k; if (dd.E) srvOff = dd.E - Date.now();
       applyBar({ time: Math.floor(k.t / 1000), open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v });
     };
     ws.onclose = function () {
@@ -644,6 +661,7 @@
     var r = chart.timeScale().getVisibleLogicalRange(), ref = bars.length ? bars[bars.length - 1].close : 1;
     var sig = [r ? r.from.toFixed(2) : 0, r ? r.to.toFixed(2) : 0, candle.priceToCoordinate(ref), candle.priceToCoordinate(ref * 1.01), $('c').clientWidth, $('c').clientHeight, drawings.length, paneH()].join('|');
     if (sig !== lastSig || dirty) { lastSig = sig; dirty = false; redraw(); }
+    updateCountdown();
   }
   function evPt(e) {
     var rc = $('ov').getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
@@ -727,6 +745,375 @@
       '<p>' + tx('disc') + '</p>');
   }
 
+  // ---------- candle countdown (time left until the current candle closes) ----------
+  var srvOff = 0, cdOn = lsGet('cd.on', true), cdLast = '', cdPos = '';
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function cdText() {
+    if (!bars.length) return '';
+    var end = (bars[bars.length - 1].time + step()) * 1000, left = Math.floor((end - (Date.now() + srvOff)) / 1000);
+    if (left < 0) left = 0;
+    var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    return (h ? pad2(h) + ':' : '') + pad2(m) + ':' + pad2(s);
+  }
+  function updateCountdown() {
+    var el = $('cd');
+    if (!cdOn || !bars.length || !chart) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+    var last = bars[bars.length - 1], y = candle.priceToCoordinate(last.close);
+    if (y == null) { el.style.display = 'none'; return; }
+    var t = cdText(); if (t !== cdLast) { el.textContent = t; cdLast = t; }
+    var w = 0; try { w = chart.priceScale('right').width(); } catch (e) {}
+    var H = paneH(), top = Math.max(0, Math.min(H - 18, y + 10));
+    var pos = [chart.timeScale().width(), w, Math.round(top), last.close >= last.open].join('|');
+    if (pos !== cdPos) {
+      cdPos = pos;
+      el.style.left = chart.timeScale().width() + 'px'; el.style.width = w + 'px'; el.style.top = Math.round(top) + 'px';
+      el.style.background = last.close >= last.open ? '#26a69a' : '#ef5350';
+    }
+    el.style.display = 'block';
+  }
+
+  // ---------- symbol search (all crypto pairs + forex & metals) ----------
+  var CUR = { USD: 'US Dollar', EUR: 'Euro', GBP: 'British Pound', JPY: 'Japanese Yen', CHF: 'Swiss Franc', CAD: 'Canadian Dollar', AUD: 'Australian Dollar', NZD: 'New Zealand Dollar', MAD: 'Moroccan Dirham', TRY: 'Turkish Lira', ZAR: 'South African Rand', MXN: 'Mexican Peso', SGD: 'Singapore Dollar', HKD: 'Hong Kong Dollar', NOK: 'Norwegian Krone', SEK: 'Swedish Krona', DKK: 'Danish Krone', PLN: 'Polish Zloty', CNH: 'Chinese Yuan', INR: 'Indian Rupee', SAR: 'Saudi Riyal', AED: 'UAE Dirham', EGP: 'Egyptian Pound', XAU: 'Gold', XAG: 'Silver', XPT: 'Platinum', XPD: 'Palladium' };
+  var FX_ALL = ['XAUUSD', 'XAGUSD', 'XPTUSD', 'XPDUSD', 'EURUSD', 'GBPUSD', 'USDJPY', 'USDCHF', 'USDCAD', 'AUDUSD', 'NZDUSD',
+    'EURGBP', 'EURJPY', 'EURCHF', 'EURCAD', 'EURAUD', 'EURNZD', 'GBPJPY', 'GBPCHF', 'GBPCAD', 'GBPAUD', 'GBPNZD',
+    'AUDJPY', 'AUDCAD', 'AUDCHF', 'AUDNZD', 'NZDJPY', 'NZDCAD', 'NZDCHF', 'CADJPY', 'CADCHF', 'CHFJPY',
+    'USDMAD', 'EURMAD', 'USDTRY', 'EURTRY', 'USDZAR', 'USDMXN', 'USDSGD', 'USDHKD', 'USDNOK', 'USDSEK', 'USDDKK', 'USDPLN', 'USDCNH', 'USDINR', 'USDSAR', 'USDAED', 'USDEGP', 'XAUEUR'];
+  var t24 = null, t24At = 0, t24P = null;
+  function get24() {
+    if (t24 && Date.now() - t24At < 60000) return Promise.resolve(t24);
+    if (t24P) return t24P;
+    t24P = fetch(REST + '/api/v3/ticker/24hr').then(function (r) { return r.json(); }).then(function (a) {
+      t24 = a; t24At = Date.now(); t24P = null; return a;
+    }, function (e) { t24P = null; throw e; });
+    return t24P;
+  }
+  function cryptoUniverse(a) {
+    return a.filter(function (x) { return /USDT$/.test(x.symbol) && +x.quoteVolume > 0 && +x.count > 0 && !/^(USDC|FDUSD|TUSD|BUSD|USDP|DAI|USDE|XUSD|USD1|EUR|AEUR)USDT$/.test(x.symbol); })
+      .map(function (x) { return { src: 'b', s: x.symbol, p: +x.lastPrice, c: +x.priceChangePercent, v: +x.quoteVolume }; })
+      .sort(function (a, b) { return b.v - a.v; });
+  }
+  function fxName(s) {
+    var a = CUR[s.slice(0, 3)] || s.slice(0, 3), b = CUR[s.slice(3)] || s.slice(3), q = s.slice(3) === 'USD' ? '' : ' · ' + s.slice(3);
+    return s.indexOf('XAU') === 0 ? tx('gold') + q : s.indexOf('XAG') === 0 ? tx('silver') + q : a + ' / ' + b;
+  }
+  var ALIAS = { 'ذهب': 'XAU', 'الذهب': 'XAU', 'دهب': 'XAU', 'فضة': 'XAG', 'الفضة': 'XAG', 'or': 'XAU', 'oro': 'XAU', 'ouro': 'XAU', 'gold': 'XAU', 'silver': 'XAG', 'درهم': 'MAD', 'دولار': 'USD', 'يورو': 'EUR', 'بيتكوين': 'BTC', 'اوقية': 'XAU' };
+  function inList(src, s) { return list.some(function (x) { return x.src === src && x.s === s; }); }
+  function toggleList(src, s) {
+    if (inList(src, s)) list = list.filter(function (x) { return !(x.src === src && x.s === s); });
+    else list.push(makeMarket(src, s));
+    saveList(); if (view === 'watch') { render(); connectTickers(); pollForex(); }
+  }
+  function openSearch(mode) {
+    var tab = 'all', crypto = [], q = '';
+    openSheet('<h2>' + (mode === 'add' ? tx('addT') : tx('title')) + '</h2>' +
+      '<input type="search" id="sq" placeholder="' + tx('srch') + '" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<div class="row2" id="sseg" style="padding:10px 0 8px"></div><div class="msg" id="sm" style="padding:0 2px"></div><div id="sres"></div>', function (sh) {
+      sh.classList.add('tall');
+      var inp = sh.querySelector('#sq'), res = sh.querySelector('#sres'), msg = sh.querySelector('#sm');
+      function seg() {
+        var box = sh.querySelector('#sseg'); box.innerHTML = '';
+        [['all', tx('all')], ['b', tx('crypto')], ['f', tx('fx')]].forEach(function (x) {
+          var b = document.createElement('button'); b.className = 'tb' + (tab === x[0] ? ' on' : ''); b.textContent = x[1];
+          b.onclick = function () { tab = x[0]; seg(); draw(); }; box.appendChild(b);
+        });
+      }
+      function row(it) {
+        var r = document.createElement('div'); r.className = 'srow';
+        var nm = it.src === 'f' ? fxName(it.s) : makeMarket('b', it.s).n;
+        r.innerHTML = '<div class="l"><div class="sym"><span class="num"></span></div><div class="nm"></div></div><div class="r"><div class="pr num"></div><div class="ch num"></div></div><button class="addx"></button>';
+        r.querySelector('.sym .num').textContent = it.src === 'f' ? tdSym(it.s) : makeMarket('b', it.s).l;
+        r.querySelector('.sym').insertAdjacentHTML('beforeend', '<span class="badge">' + (it.src === 'f' ? (/^X(AU|AG|PT|PD)/.test(it.s) ? 'METAL' : 'FX') : 'CRYPTO') + '</span>');
+        r.querySelector('.nm').textContent = nm;
+        if (it.p != null) {
+          r.querySelector('.pr').textContent = fmt(it.p);
+          var ch = r.querySelector('.ch'); ch.className = 'ch num ' + (it.c >= 0 ? 'up' : 'dn'); ch.textContent = (it.c >= 0 ? '+' : '') + it.c.toFixed(2) + '%';
+        }
+        var bt = r.querySelector('.addx');
+        function paint() { var on = inList(it.src, it.s); bt.className = 'addx' + (on ? ' in' : ''); bt.textContent = on ? '✓' : '+'; }
+        paint();
+        bt.onclick = function (e) { e.stopPropagation(); toggleList(it.src, it.s); paint(); };
+        r.onclick = function () {
+          if (mode === 'add') { toggleList(it.src, it.s); paint(); }
+          else location.hash = 'c-' + it.src + '-' + it.s;
+        };
+        return r;
+      }
+      function sec(t) { var d = document.createElement('div'); d.className = 'sec'; d.textContent = t; res.appendChild(d); }
+      function draw() {
+        res.innerHTML = ''; msg.textContent = '';
+        var raw = q.trim(), lw = raw.toLowerCase(), key = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+        Object.keys(ALIAS).forEach(function (a) { if (lw === a || (lw.length >= 3 && a.indexOf(lw) === 0)) key = ALIAS[a]; });
+        if (!raw && mode === 'pick' && list.length) {
+          sec(tx('tabWatch'));
+          list.forEach(function (m) { var t = ticks[mk(m)]; res.appendChild(row({ src: m.src, s: m.s, p: t ? t.p : null, c: t ? t.c : 0 })); });
+        }
+        var fx = FX_ALL.map(function (s) { return { src: 'f', s: s }; }), out = [];
+        function hit(it) {
+          if (!key && !lw) return true;
+          var nm = (it.src === 'f' ? fxName(it.s) : '').toLowerCase();
+          return (key && it.s.indexOf(key) > -1) || (lw.length >= 2 && nm.indexOf(lw) > -1);
+        }
+        function rank(it) { return it.s.indexOf(key) === 0 ? 0 : 1; }
+        var cs = tab === 'f' ? [] : crypto.filter(hit), fs = tab === 'b' ? [] : fx.filter(hit);
+        if (key) { cs.sort(function (a, b) { return rank(a) - rank(b) || b.v - a.v; }); fs.sort(function (a, b) { return rank(a) - rank(b); }); }
+        if (tab === 'all' && !key) out = fs.slice(0, 7).concat(cs.slice(0, 60)).concat(fs.slice(7));
+        else if (tab === 'all') out = fs.concat(cs);
+        else out = tab === 'f' ? fs : cs;
+        if (raw || mode === 'add' || !list.length) { } else sec(tx('all'));
+        var frag = document.createDocumentFragment();
+        out.slice(0, 120).forEach(function (it) { frag.appendChild(row(it)); });
+        res.appendChild(frag);
+        if (!crypto.length && tab !== 'f') { var w = document.createElement('div'); w.className = 'hint'; w.textContent = '...'; res.appendChild(w); }
+        if (!out.length && crypto.length) {
+          var e = document.createElement('div'); e.className = 'hint'; e.textContent = tx('noRes'); res.appendChild(e);
+        }
+        // custom symbol not in the lists (e.g. ETHBTC, or a rare forex pair)
+        if (key.length >= 5 && !out.some(function (it) { return it.s === key; })) {
+          var b = document.createElement('button'); b.className = 'btn g'; b.style.margin = '12px 16px'; b.textContent = tx('addCustom').replace('{s}', key);
+          b.onclick = function () {
+            var src = (raw.indexOf('/') > -1 && key.length === 6) || (key.length === 6 && !/(USDT|USDC|BTC|ETH|BNB)$/.test(key)) ? 'f' : 'b';
+            addMarket(makeMarket(src, key), msg, null);
+          };
+          res.appendChild(b);
+        }
+      }
+      inp.addEventListener('input', function () { q = inp.value; draw(); });
+      seg(); draw();
+      get24().then(function (a) { crypto = cryptoUniverse(a); if ($('sres') === res) draw(); }).catch(function () { msg.style.color = 'var(--dn)'; msg.textContent = tx('connErr'); });
+      if (mode === 'add') setTimeout(function () { try { inp.focus(); } catch (e) {} }, 50);
+    });
+  }
+
+  // ---------- backtest ----------
+  var STRATS = ['ma', 'rsi', 'macd', 'bb', 'brk'];
+  var BT_DEF = { st: 'ma', fast: 9, slow: 21, maT: 'ema', rsiLen: 14, rsiBuy: 30, rsiSell: 70, bbLen: 20, bbDev: 2, brkLen: 20, dir: 'lo', cap: 1000, size: 100, comm: 0.1, sl: 0, tp: 0, nb: 1000 };
+  var btCfg = (function () { var c = lsGet('bt.cfg.v1', {}), o = {}; for (var k in BT_DEF) o[k] = c[k] != null ? c[k] : BT_DEF[k]; return o; })();
+  var btRes = null, btTab = 'sum', btMk = null;
+  function crossUp(a, b, i) { return a[i] != null && b[i] != null && a[i - 1] != null && b[i - 1] != null && a[i - 1] <= b[i - 1] && a[i] > b[i]; }
+  function btSignals(B, c) {
+    var n = B.length, cl = B.map(function (b) { return b.close; }), sig = new Array(n).fill(0), i;
+    function lvl(v) { return cl.map(function () { return v; }); }
+    if (c.st === 'ma') {
+      var f = c.maT === 'sma' ? sma(cl, c.fast) : ema(cl, c.fast), s = c.maT === 'sma' ? sma(cl, c.slow) : ema(cl, c.slow);
+      for (i = 1; i < n; i++) sig[i] = crossUp(f, s, i) ? 1 : crossUp(s, f, i) ? -1 : 0;
+    } else if (c.st === 'rsi') {
+      var r = rsi(cl, c.rsiLen), lb = lvl(c.rsiBuy), ls = lvl(c.rsiSell);
+      for (i = 1; i < n; i++) sig[i] = crossUp(r, lb, i) ? 1 : crossUp(ls, r, i) ? -1 : 0;
+    } else if (c.st === 'macd') {
+      var m = macd(cl);
+      for (i = 1; i < n; i++) sig[i] = crossUp(m.line, m.sig, i) ? 1 : crossUp(m.sig, m.line, i) ? -1 : 0;
+    } else if (c.st === 'bb') {
+      var bb = boll(cl, c.bbLen, c.bbDev);
+      for (i = 1; i < n; i++) sig[i] = crossUp(bb.lo, cl, i) ? 1 : crossUp(cl, bb.up, i) ? -1 : 0;
+    } else if (c.st === 'brk') {
+      var L = c.brkLen;
+      for (i = L; i < n; i++) {
+        var hh = -Infinity, ll = Infinity;
+        for (var j = i - L; j < i; j++) { if (B[j].high > hh) hh = B[j].high; if (B[j].low < ll) ll = B[j].low; }
+        sig[i] = cl[i] > hh ? 1 : cl[i] < ll ? -1 : 0;
+      }
+    }
+    return sig;
+  }
+  function runBacktest(B, c) {
+    var sig = btSignals(B, c), n = B.length, comm = c.comm / 100, eqv = c.cap, pos = null, trades = [], curve = [], peak = c.cap, maxDD = 0, fees = 0;
+    function open(dir, px, i) {
+      var notional = eqv * c.size / 100, fee = notional * comm;
+      eqv -= fee; fees += fee;
+      pos = { dir: dir, px: px, qty: notional / px, i: i, fee: fee,
+        sl: c.sl > 0 ? px * (1 - dir * c.sl / 100) : null, tp: c.tp > 0 ? px * (1 + dir * c.tp / 100) : null };
+    }
+    function close(px, i, why) {
+      var gross = pos.dir * (px - pos.px) * pos.qty, fee = px * pos.qty * comm;
+      eqv += gross - fee; fees += fee;
+      var pnl = gross - fee - pos.fee;
+      trades.push({ dir: pos.dir, ei: pos.i, xi: i, ep: pos.px, xp: px, pnl: pnl, pct: pnl / (pos.px * pos.qty) * 100, why: why });
+      pos = null;
+    }
+    for (var i = 1; i < n; i++) {
+      var b = B[i], s = sig[i - 1];
+      if (s) {
+        var want = s === 1 ? 1 : (c.dir === 'ls' ? -1 : 0);
+        if (pos && pos.dir !== want) close(b.open, i, 'sig');
+        if (!pos && want !== 0 && i < n - 1) open(want, b.open, i);
+      }
+      if (pos) {
+        var d = pos.dir, slHit = pos.sl != null && (d === 1 ? b.low <= pos.sl : b.high >= pos.sl), tpHit = pos.tp != null && (d === 1 ? b.high >= pos.tp : b.low <= pos.tp);
+        if (slHit) close(d === 1 ? Math.min(b.open, pos.sl) : Math.max(b.open, pos.sl), i, 'SL');
+        else if (tpHit) close(d === 1 ? Math.max(b.open, pos.tp) : Math.min(b.open, pos.tp), i, 'TP');
+      }
+      var mtm = eqv + (pos ? pos.dir * (b.close - pos.px) * pos.qty : 0);
+      if (mtm > peak) peak = mtm;
+      if (peak > 0) maxDD = Math.max(maxDD, (peak - mtm) / peak * 100);
+      curve.push({ time: b.time, value: mtm });
+    }
+    if (pos) close(B[n - 1].close, n - 1, 'end');
+    var wins = trades.filter(function (t) { return t.pnl > 0; }), gp = 0, gl = 0;
+    trades.forEach(function (t) { if (t.pnl > 0) gp += t.pnl; else gl -= t.pnl; });
+    return {
+      trades: trades, curve: curve, net: eqv - c.cap, ret: (eqv - c.cap) / c.cap * 100, n: trades.length,
+      win: trades.length ? wins.length / trades.length * 100 : 0, pf: gl > 0 ? gp / gl : (gp > 0 ? Infinity : 0),
+      dd: maxDD, avg: trades.length ? (eqv - c.cap) / trades.length : 0, fees: fees,
+      bh: n > 1 ? (B[n - 1].close / B[1].open - 1) * 100 : 0, from: B[1] ? B[1].time : 0, to: B[n - 1] ? B[n - 1].time : 0
+    };
+  }
+  function stName(st) { return tx('s_' + st); }
+  function stParams(c) {
+    return c.st === 'ma' ? c.maT.toUpperCase() + ' ' + c.fast + '/' + c.slow : c.st === 'rsi' ? 'RSI ' + c.rsiLen + ' (' + c.rsiBuy + '/' + c.rsiSell + ')' :
+      c.st === 'macd' ? 'MACD 12/26/9' : c.st === 'bb' ? 'BB ' + c.bbLen + ' / ' + c.bbDev : 'Donchian ' + c.brkLen;
+  }
+  function openBT() {
+    var c = JSON.parse(JSON.stringify(btCfg));
+    function num(k, label, step) { return '<div class="fld"><span>' + label + '</span><input type="number" inputmode="decimal" data-k="' + k + '" value="' + c[k] + '" step="' + (step || 1) + '"></div>'; }
+    function body() {
+      var h = '<h2>🧪 ' + tx('bt') + ' <span class="nm num" style="font-size:13px">' + (cur.m ? cur.m.l + ' · ' + cur.tf : '') + '</span></h2>';
+      h += '<div class="lbl">' + tx('strat') + '</div><div class="chips" style="direction:inherit">';
+      STRATS.forEach(function (s) { h += '<button class="chip stc2" data-s="' + s + '" style="' + (c.st === s ? 'background:var(--ac);border-color:var(--ac)' : '') + '">' + stName(s) + '</button>'; });
+      h += '</div>';
+      if (c.st === 'ma') h += '<div class="fld"><span>' + tx('pType') + '</span><span class="chips" style="margin:0">' + ['ema', 'sma'].map(function (t) { return '<button class="chip mat" data-t="' + t + '" style="' + (c.maT === t ? 'background:var(--ac);border-color:var(--ac)' : '') + '">' + t.toUpperCase() + '</button>'; }).join('') + '</span></div>' + num('fast', tx('pFast')) + num('slow', tx('pSlow'));
+      if (c.st === 'rsi') h += num('rsiLen', tx('pLen')) + num('rsiBuy', tx('pBuy')) + num('rsiSell', tx('pSell'));
+      if (c.st === 'bb') h += num('bbLen', tx('pLen')) + num('bbDev', tx('pDev'), 0.1);
+      if (c.st === 'brk') h += num('brkLen', tx('pLen'));
+      h += '<div class="lbl">' + tx('dir') + '</div><div class="chips" style="direction:inherit">' + [['lo', tx('lo')], ['ls', tx('ls')]].map(function (d) { return '<button class="chip drc" data-d="' + d[0] + '" style="' + (c.dir === d[0] ? 'background:var(--ac);border-color:var(--ac)' : '') + '">' + d[1] + '</button>'; }).join('') + '</div>';
+      h += num('cap', tx('cap')) + num('size', tx('size')) + num('comm', tx('comm'), 0.01) + num('sl', tx('sl') + ' <span class="nm">(' + tx('zero') + ')</span>', 0.1) + num('tp', tx('tp') + ' <span class="nm">(' + tx('zero') + ')</span>', 0.1);
+      h += '<div class="lbl">' + tx('nb') + '</div><div class="chips">' + [500, 1000, 2000, 5000].map(function (v) { return '<button class="chip nbc" data-n="' + v + '" style="' + (c.nb === v ? 'background:var(--ac);border-color:var(--ac)' : '') + '">' + v + '</button>'; }).join('') + '</div>';
+      h += '<div class="msg" id="btm"></div><button class="btn" id="btrun" style="width:100%">' + tx('run') + '</button><p>' + tx('btNote') + '</p>';
+      return h;
+    }
+    function bind(sh) {
+      sh.innerHTML = body();
+      sh.querySelectorAll('input[data-k]').forEach(function (inp) { inp.oninput = function () { var v = parseFloat(inp.value); if (isFinite(v)) c[inp.dataset.k] = v; }; });
+      function pick(sel, attr, key, cast) { sh.querySelectorAll(sel).forEach(function (b) { b.onclick = function () { c[key] = cast ? cast(b.dataset[attr]) : b.dataset[attr]; bind(sh); }; }); }
+      pick('.stc2', 's', 'st'); pick('.mat', 't', 'maT'); pick('.drc', 'd', 'dir'); pick('.nbc', 'n', 'nb', Number);
+      sh.querySelector('#btrun').onclick = function () {
+        var m = sh.querySelector('#btm');
+        // sanity limits
+        c.fast = Math.max(1, Math.round(c.fast)); c.slow = Math.max(2, Math.round(c.slow)); c.rsiLen = Math.max(2, Math.round(c.rsiLen));
+        c.bbLen = Math.max(2, Math.round(c.bbLen)); c.brkLen = Math.max(2, Math.round(c.brkLen));
+        c.size = Math.min(100, Math.max(1, c.size)); c.cap = Math.max(1, c.cap); c.comm = Math.max(0, c.comm); c.sl = Math.max(0, c.sl); c.tp = Math.max(0, c.tp);
+        btCfg = c; lsSet('bt.cfg.v1', c);
+        m.style.color = 'var(--sub)'; m.textContent = '...'; this.disabled = true;
+        var btn = this;
+        btData(c.nb).then(function (B) {
+          if (B.length < 30) throw new Error(tx('loadErr'));
+          btRes = runBacktest(B, c); btTab = 'sum';
+          closeSheet(); showBT();
+        }).catch(function (e) { m.style.color = 'var(--dn)'; m.textContent = String(e && e.message || e); btn.disabled = false; });
+      };
+    }
+    openSheet('', function (sh) { bind(sh); });
+  }
+  // get N bars of history; if more than the chart has, load them into the chart too
+  function btData(N) {
+    var m = cur.m, tf = cur.tf, my = token;
+    if (!m) return Promise.reject(new Error('-'));
+    if (bars.length >= N || (bars.length && N <= 500)) return Promise.resolve(bars.slice(-N));
+    var p;
+    if (m.src === 'b') {
+      p = (function more(acc) {
+        var end = acc.length ? acc[0].time * 1000 - 1 : null, lim = Math.min(1000, N - acc.length);
+        return fetch(REST + '/api/v3/klines?symbol=' + m.s + '&interval=' + tf + '&limit=' + lim + (end ? '&endTime=' + end : ''))
+          .then(function (r) { return r.json(); }).then(function (d) {
+            if (!Array.isArray(d)) throw new Error(tx('loadErr'));
+            var arr = d.map(function (k) { return { time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }; });
+            acc = arr.concat(acc);
+            return (arr.length < lim || acc.length >= N) ? acc : more(acc);
+          });
+      })([]);
+    } else {
+      var key = getKey(); if (!key) return Promise.reject(new Error(tx('needKeyChart')));
+      p = tdWait(1).then(function () { return tdSeries(m, tf, Math.min(5000, N), key); });
+    }
+    return p.then(function (arr) {
+      if (my !== token) throw new Error('-');
+      // keep any newer live bar the chart already has
+      var lastT = arr.length ? arr[arr.length - 1].time : 0;
+      bars.forEach(function (b) { if (b.time > lastT) arr.push(b); });
+      if (bars.length) { var lb = bars[bars.length - 1]; if (arr.length && arr[arr.length - 1].time === lb.time) arr[arr.length - 1] = lb; }
+      setBars(arr); dirty = true;
+      return arr.slice(-N);
+    });
+  }
+  function fdt(t) { var d = new Date(t * 1000); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function money(v) { var a = Math.abs(v); return (v < 0 ? '-' : '') + '$' + (a >= 1e6 ? (a / 1e6).toFixed(2) + 'M' : a.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })); }
+  function pctS(v) { return (v >= 0 ? '+' : '') + v.toFixed(2) + '%'; }
+  function showBT() {
+    var r = btRes; if (!r) return;
+    $('btp').style.display = 'flex';
+    $('btt').textContent = '🧪 ' + stName(btCfg.st) + ' · ' + stParams(btCfg);
+    var seg = $('btseg'); seg.innerHTML = '';
+    [['sum', tx('sum')], ['tr', tx('trades') + ' (' + r.n + ')']].forEach(function (x) {
+      var b = document.createElement('button'); b.className = 'tb' + (btTab === x[0] ? ' on' : ''); b.textContent = x[1];
+      b.onclick = function () { btTab = x[0]; showBT(); }; seg.appendChild(b);
+    });
+    var box = $('btb'), h = '';
+    if (btTab === 'sum') {
+      var cls = function (v) { return v >= 0 ? 'up' : 'dn'; };
+      var st = [
+        [tx('net'), money(r.net) + '<div class="' + cls(r.ret) + '" style="font-size:11px">' + pctS(r.ret) + '</div>', cls(r.net)],
+        [tx('trades'), String(r.n), ''],
+        [tx('win'), r.win.toFixed(1) + '%', ''],
+        [tx('pf'), r.pf === Infinity ? '∞' : r.pf.toFixed(2), r.pf >= 1 ? 'up' : 'dn'],
+        [tx('dd'), '-' + r.dd.toFixed(2) + '%', 'dn'],
+        [tx('avg'), money(r.avg), cls(r.avg)],
+        [tx('bh'), pctS(r.bh), cls(r.bh)],
+        [tx('fees'), money(r.fees), ''],
+        [tx('nb'), String(r.curve.length + 1), '']
+      ];
+      h += '<div class="stg">' + st.map(function (x) { return '<div class="stc"><span class="k">' + x[0] + '</span><div class="v num ' + x[2] + '">' + x[1] + '</div></div>'; }).join('') + '</div>';
+      h += '<div class="lbl" style="margin-top:8px">' + tx('eq') + ' <span class="num" style="font-weight:400">' + fdt(r.from).slice(0, 10) + ' → ' + fdt(r.to).slice(0, 10) + '</span></div><canvas id="eqc"></canvas>';
+      if (!r.n) h += '<p class="hint">' + tx('noTr') + '</p>';
+    } else {
+      if (!r.n) h += '<p class="hint">' + tx('noTr') + '</p>';
+      var B = r.trades.slice().reverse();
+      B.forEach(function (t, k) {
+        var B0 = r.curve; // times from curve index (curve[i-1] is bar i)
+        var et = B0[t.ei - 1] ? B0[t.ei - 1].time : 0, xt = B0[t.xi - 1] ? B0[t.xi - 1].time : 0;
+        h += '<div class="trw"><div class="s">#' + (r.n - k) + '</div>' +
+          '<div><span class="' + (t.dir === 1 ? 'up' : 'dn') + '">' + (t.dir === 1 ? tx('tLong') : tx('tShort')) + '</span> ' + fmt(t.ep) + '<div class="s">' + fdt(et) + '</div></div>' +
+          '<div>' + fmt(t.xp) + (t.why !== 'sig' ? ' <span class="badge">' + t.why + '</span>' : '') + '<div class="s">' + fdt(xt) + '</div></div>' +
+          '<div style="text-align:right" class="' + (t.pnl >= 0 ? 'up' : 'dn') + '">' + pctS(t.pct) + '<div class="s">' + money(t.pnl) + '</div></div></div>';
+      });
+    }
+    box.innerHTML = h; box.scrollTop = 0;
+    if (btTab === 'sum') drawEquity(r);
+    setBTMarkers(r);
+    fit();
+  }
+  function drawEquity(r) {
+    var cv = $('eqc'); if (!cv) return;
+    var w = cv.clientWidth, hh = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    cv.width = w * dpr; cv.height = hh * dpr;
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); try { ctx.direction = 'ltr'; } catch (e) {} ctx.textAlign = 'left';
+    var v = r.curve.map(function (p) { return p.value; }); if (v.length < 2) return;
+    var cap = btCfg.cap, mn = Math.min.apply(null, v.concat([cap])), mx = Math.max.apply(null, v.concat([cap])), pd = (mx - mn) * 0.08 || 1;
+    mn -= pd; mx += pd;
+    var X = function (i) { return 4 + i / (v.length - 1) * (w - 8); }, Y = function (y) { return 6 + (1 - (y - mn) / (mx - mn)) * (hh - 12); };
+    ctx.strokeStyle = '#555d70'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, Y(cap)); ctx.lineTo(w, Y(cap)); ctx.stroke(); ctx.setLineDash([]);
+    var col = v[v.length - 1] >= cap ? '#26a69a' : '#ef5350';
+    ctx.beginPath(); v.forEach(function (y, i) { if (i) ctx.lineTo(X(i), Y(y)); else ctx.moveTo(X(i), Y(y)); });
+    ctx.strokeStyle = col; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.lineTo(X(v.length - 1), hh); ctx.lineTo(X(0), hh); ctx.closePath();
+    ctx.fillStyle = col === '#26a69a' ? 'rgba(38,166,154,.15)' : 'rgba(239,83,80,.15)'; ctx.fill();
+    ctx.fillStyle = '#8b93a7'; ctx.font = '10px sans-serif'; ctx.fillText(money(mx - pd), 6, 14); ctx.fillText(money(mn + pd), 6, hh - 6);
+  }
+  function setBTMarkers(r) {
+    if (!LW.createSeriesMarkers) return;
+    var mks = [];
+    if (r) {
+      var tm = function (i) { return r.curve[i - 1] ? r.curve[i - 1].time : null; };
+      r.trades.forEach(function (t) {
+        var et = tm(t.ei), xt = tm(t.xi);
+        if (et != null) mks.push({ time: et, position: t.dir === 1 ? 'belowBar' : 'aboveBar', color: t.dir === 1 ? '#26a69a' : '#ef5350', shape: t.dir === 1 ? 'arrowUp' : 'arrowDown', text: t.dir === 1 ? tx('tLong') : tx('tShort') });
+        if (xt != null && t.why !== 'end') mks.push({ time: xt, position: t.dir === 1 ? 'aboveBar' : 'belowBar', color: t.pnl >= 0 ? '#4fc3f7' : '#ff9800', shape: 'circle', text: pctS(t.pct) });
+      });
+      mks.sort(function (a, b) { return a.time - b.time; });
+    }
+    try { if (!btMk) btMk = LW.createSeriesMarkers(candle, mks); else btMk.setMarkers(mks); } catch (e) {}
+  }
+  function closeBT() { btRes = null; $('btp').style.display = 'none'; setBTMarkers(null); fit(); }
+  $('btx').onclick = closeBT; $('bte').onclick = openBT; $('ibb').onclick = openBT;
+
   // ---------- routing (#watch #chart #c-b-BTCUSDT #explore #community #menu) ----------
   var VIEWS = { watch: 'listv', chart: 'chartv', explore: 'explorev', community: 'commv', menu: 'menuv' };
   function show(v) {
@@ -751,7 +1138,7 @@
     else { show('watch'); render(); connectTickers(); pollForex(); }
   }
   document.querySelectorAll('.tab').forEach(function (b) { b.onclick = function () { var t = b.dataset.t; if (location.hash.replace('#', '') === t || (t === 'watch' && !location.hash)) route(); else location.hash = t; }; });
-  $('symb').onclick = openPick; $('tfb').onclick = openTf; $('ibi').onclick = openInd; $('ibm').onclick = openMore;
+  $('symb').onclick = function () { openSearch('pick'); }; $('tfb').onclick = openTf; $('ibi').onclick = openInd; $('ibm').onclick = openMore;
   $('ibd').onclick = function () { togglePalette(!palette); }; $('ibu').onclick = undoDraw;
   window.addEventListener('hashchange', route);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && view === 'watch') { connectTickers(); pollForex(); } });
