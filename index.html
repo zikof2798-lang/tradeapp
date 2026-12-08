@@ -109,6 +109,13 @@ button{font-family:inherit}
 #eqc{width:100%;height:110px;display:block;background:var(--bg);border-radius:8px}
 .trw{display:grid;grid-template-columns:30px 1fr 1fr 70px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;direction:ltr}
 .trw .s{color:var(--sub);font-size:11px}
+#rpb{display:none;flex:0 0 auto;flex-direction:column;gap:6px;padding:8px 10px;border-top:1px solid var(--bd);background:var(--card)}
+.rpr{display:flex;align-items:center;gap:8px}
+#rpdt{flex:1;font-size:13px;font-weight:700;color:#f0c75e;text-align:start}
+#rppl{font-size:13px;color:var(--sub);flex-wrap:wrap;gap:4px}
+.rbt{background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:8px;height:38px;min-width:44px;font-size:15px;padding:0 10px;font-weight:600}
+.rbt.b{background:var(--up);border-color:var(--up)}.rbt.s{background:var(--dn);border-color:var(--dn)}
+.sheet input[type=datetime-local]{flex:1;min-width:0;background:var(--bg);border:1px solid var(--bd);border-radius:10px;color:var(--tx);padding:11px;font-size:15px;color-scheme:dark}
 </style>
 </head>
 <body>
@@ -129,13 +136,14 @@ button{font-family:inherit}
       <div class="row2 icons" id="cicons">
         <button class="ibx" id="ibd" aria-label="draw"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></button>
         <button class="ibx" id="ibi" aria-label="indicators"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18"/></svg></button>
-        <button class="ibx" id="ibb" aria-label="backtest"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 006 21h12a1.7 1.7 0 001.5-2.5L14 9V3"/><path d="M7 15h10"/></svg></button>
+        <button class="ibx" id="ibr" aria-label="replay"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v5h5"/><path d="M10.5 9v6l4.5-3z"/></svg></button>
         <button class="ibx" id="ibm" aria-label="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
         <button class="ibx" id="ibu" aria-label="undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button>
       </div>
       <div class="row2" id="tools" style="display:none"></div>
       <div id="hintbar"></div>
       <div id="c"><canvas id="ov"></canvas><div id="st">...</div><div id="cd"></div></div>
+      <div id="rpb"><div class="rpr"><span id="rpdt" class="num"></span><button id="rpsp" class="rbt">1x</button><button id="rpx" class="rbt">✕</button></div><div class="rpr" id="rppl"></div><div class="rpr" style="direction:ltr"><button id="rpbk" class="rbt">⏮</button><button id="rppy" class="rbt">▶</button><button id="rpst" class="rbt">⏭</button><span style="flex:1"></span><button id="rpbuy" class="rbt b"></button><button id="rpsell" class="rbt s"></button><button id="rpcl" class="rbt"></button></div></div>
       <div id="btp"><div class="bth"><span class="t" id="btt"></span><button id="bte" aria-label="settings">⚙</button><button id="btx" aria-label="close">✕</button></div><div class="row2" id="btseg"></div><div id="btb"></div></div>
     </div>
     <div class="view" id="explorev">
@@ -163,6 +171,6 @@ button{font-family:inherit}
 </div>
 <div class="bg" id="bg"><div class="sheet" id="sheet"></div></div>
 <script src="lwc.js?v=5"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

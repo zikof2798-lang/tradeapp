@@ -102,6 +102,21 @@
     id: { srch: 'Cari: BTC, EUR/USD, emas...', all: 'Semua', fx: 'Forex & logam', noRes: 'Tidak ada hasil', addCustom: 'Tambah {s}', bt: 'Backtest', strat: 'Strategi', s_ma: 'Persilangan MA', s_rsi: 'RSI (jenuh beli/jual)', s_macd: 'Persilangan MACD', s_bb: 'Bollinger (pembalikan)', s_brk: 'Breakout tertinggi/terendah', pFast: 'MA cepat', pSlow: 'MA lambat', pType: 'Jenis', pLen: 'Periode', pBuy: 'Beli di bawah', pSell: 'Jual di atas', pDev: 'Std dev', dir: 'Arah', lo: 'Hanya beli', ls: 'Beli & jual', cap: 'Modal ($)', size: 'Ukuran posisi (% modal)', comm: 'Komisi (% per order)', sl: 'Stop loss %', tp: 'Take profit %', zero: '0 = mati', nb: 'Jumlah candle', run: '▶ Jalankan backtest', net: 'Laba bersih', trades: 'Transaksi', win: 'Rasio menang', pf: 'Profit factor', dd: 'Drawdown maks', avg: 'Rata-rata transaksi', bh: 'Beli & tahan', sum: 'Ringkasan', tLong: 'Beli', tShort: 'Jual', noTr: 'Tidak ada transaksi di periode ini. Ubah pengaturan atau gunakan lebih banyak candle.', btNote: 'Masuk dan keluar dieksekusi di pembukaan candle setelah sinyal. Hasil masa lalu tidak menjamin hasil di masa depan.', cd: 'Hitung mundur candle', eq: 'Kurva modal', fees: 'Komisi dibayar' }
   };
   Object.keys(T3).forEach(function (k) { for (var j in T3[k]) T[k][j] = T3[k][j]; });
+  var T4 = {
+    ar: { bt: 'اختبار استراتيجية أوتوماتيكي', circ: 'دائرة', lng: 'صفقة شراء', sht: 'صفقة بيع', hintC: 'حرك صبعك فأي بلاصة باش يتحرك السهم، وضغطة خفيفة باش تحط النقطة', hintPt2: 'حط النقطة التانية', hintP2: 'حط هدف الربح (TP)', hintP3: 'حط وقف الخسارة (SL)', rpT: 'باك تيست يدوي (Replay)', rpD: 'اختار النهار اللي بغيتي ترجع ليه. الشارت غيتقطع تما، ومن بعد كتزيد الشموع وحدة بوحدة وكتجرب الاستراتيجية ديالك.', yest: 'البارح', d3: 'قبل 3 أيام', w1: 'قبل سيمانة', m1: 'قبل شهر', m3: 'قبل 3 شهور', start: 'ابدا', pickC: 'اختار الشمعة من الشارت', hintRp: 'اضغط على الشمعة اللي بغيتي تبدا منها', rpEnd: 'وصلتي لآخر شمعة', rpNo: 'ما لقيتش بيانات فهاد التاريخ', buy: 'شري', sell: 'بيع', closeP: 'سد', tot: 'المجموع' },
+    en: { bt: 'Strategy tester (automatic)', circ: 'Circle', lng: 'Long position', sht: 'Short position', hintC: 'Drag anywhere to move the cursor, tap lightly to place the point', hintPt2: 'Place the second point', hintP2: 'Place the take profit (TP)', hintP3: 'Place the stop loss (SL)', rpT: 'Manual backtest (Replay)', rpD: 'Pick the day you want to go back to. The chart is cut there, then you add candles one by one and test your strategy.', yest: 'Yesterday', d3: '3 days ago', w1: '1 week ago', m1: '1 month ago', m3: '3 months ago', start: 'Start', pickC: 'Pick the candle on the chart', hintRp: 'Tap the candle you want to start from', rpEnd: 'Reached the last candle', rpNo: 'No data found for this date', buy: 'Buy', sell: 'Sell', closeP: 'Close', tot: 'Total' },
+    fr: { bt: 'Testeur de stratégie (automatique)', circ: 'Cercle', lng: 'Position acheteuse', sht: 'Position vendeuse', hintC: 'Glissez n’importe où pour déplacer le curseur, touchez pour placer le point', hintPt2: 'Placez le deuxième point', hintP2: 'Placez le take profit (TP)', hintP3: 'Placez le stop loss (SL)', rpT: 'Backtest manuel (Replay)', rpD: 'Choisissez le jour où revenir. Le graphique est coupé là, puis vous ajoutez les bougies une par une pour tester votre stratégie.', yest: 'Hier', d3: 'Il y a 3 jours', w1: 'Il y a 1 semaine', m1: 'Il y a 1 mois', m3: 'Il y a 3 mois', start: 'Démarrer', pickC: 'Choisir la bougie sur le graphique', hintRp: 'Touchez la bougie de départ', rpEnd: 'Dernière bougie atteinte', rpNo: 'Aucune donnée pour cette date', buy: 'Acheter', sell: 'Vendre', closeP: 'Clôturer', tot: 'Total' },
+    es: { bt: 'Probador de estrategias (automático)', circ: 'Círculo', lng: 'Posición larga', sht: 'Posición corta', hintC: 'Arrastra en cualquier parte para mover el cursor, toca para colocar el punto', hintPt2: 'Coloca el segundo punto', hintP2: 'Coloca el take profit (TP)', hintP3: 'Coloca el stop loss (SL)', rpT: 'Backtest manual (Replay)', rpD: 'Elige el día al que quieres volver. El gráfico se corta ahí y luego añades velas una a una para probar tu estrategia.', yest: 'Ayer', d3: 'Hace 3 días', w1: 'Hace 1 semana', m1: 'Hace 1 mes', m3: 'Hace 3 meses', start: 'Empezar', pickC: 'Elegir la vela en el gráfico', hintRp: 'Toca la vela desde la que quieres empezar', rpEnd: 'Llegaste a la última vela', rpNo: 'No hay datos para esta fecha', buy: 'Comprar', sell: 'Vender', closeP: 'Cerrar', tot: 'Total' },
+    de: { bt: 'Strategietester (automatisch)', circ: 'Kreis', lng: 'Long-Position', sht: 'Short-Position', hintC: 'Irgendwo ziehen, um den Cursor zu bewegen, kurz tippen, um den Punkt zu setzen', hintPt2: 'Zweiten Punkt setzen', hintP2: 'Take-Profit (TP) setzen', hintP3: 'Stop-Loss (SL) setzen', rpT: 'Manueller Backtest (Replay)', rpD: 'Wähle den Tag, zu dem du zurück willst. Der Chart wird dort abgeschnitten, dann fügst du Kerze für Kerze hinzu und testest deine Strategie.', yest: 'Gestern', d3: 'Vor 3 Tagen', w1: 'Vor 1 Woche', m1: 'Vor 1 Monat', m3: 'Vor 3 Monaten', start: 'Start', pickC: 'Kerze im Chart wählen', hintRp: 'Tippe auf die Startkerze', rpEnd: 'Letzte Kerze erreicht', rpNo: 'Keine Daten für dieses Datum', buy: 'Kaufen', sell: 'Verkaufen', closeP: 'Schließen', tot: 'Gesamt' },
+    pt: { bt: 'Testador de estratégias (automático)', circ: 'Círculo', lng: 'Posição comprada', sht: 'Posição vendida', hintC: 'Arraste em qualquer lugar para mover o cursor, toque para colocar o ponto', hintPt2: 'Coloque o segundo ponto', hintP2: 'Coloque o take profit (TP)', hintP3: 'Coloque o stop loss (SL)', rpT: 'Backtest manual (Replay)', rpD: 'Escolha o dia para voltar. O gráfico é cortado ali e depois você adiciona velas uma a uma para testar sua estratégia.', yest: 'Ontem', d3: 'Há 3 dias', w1: 'Há 1 semana', m1: 'Há 1 mês', m3: 'Há 3 meses', start: 'Começar', pickC: 'Escolher a vela no gráfico', hintRp: 'Toque na vela inicial', rpEnd: 'Chegou à última vela', rpNo: 'Sem dados para esta data', buy: 'Comprar', sell: 'Vender', closeP: 'Fechar', tot: 'Total' },
+    it: { bt: 'Tester di strategie (automatico)', circ: 'Cerchio', lng: 'Posizione long', sht: 'Posizione short', hintC: 'Trascina ovunque per muovere il cursore, tocca per piazzare il punto', hintPt2: 'Piazza il secondo punto', hintP2: 'Piazza il take profit (TP)', hintP3: 'Piazza lo stop loss (SL)', rpT: 'Backtest manuale (Replay)', rpD: 'Scegli il giorno a cui tornare. Il grafico si interrompe lì, poi aggiungi le candele una alla volta per testare la tua strategia.', yest: 'Ieri', d3: '3 giorni fa', w1: '1 settimana fa', m1: '1 mese fa', m3: '3 mesi fa', start: 'Avvia', pickC: 'Scegli la candela sul grafico', hintRp: 'Tocca la candela di partenza', rpEnd: 'Ultima candela raggiunta', rpNo: 'Nessun dato per questa data', buy: 'Compra', sell: 'Vendi', closeP: 'Chiudi', tot: 'Totale' },
+    tr: { bt: 'Strateji test aracı (otomatik)', circ: 'Daire', lng: 'Alış pozisyonu', sht: 'Satış pozisyonu', hintC: 'İmleci taşımak için herhangi bir yerde sürükleyin, noktayı koymak için hafifçe dokunun', hintPt2: 'İkinci noktayı koyun', hintP2: 'Kâr al (TP) seviyesini koyun', hintP3: 'Zarar durdur (SL) seviyesini koyun', rpT: 'Manuel test (Replay)', rpD: 'Geri dönmek istediğiniz günü seçin. Grafik orada kesilir, sonra mumları tek tek ekleyip stratejinizi denersiniz.', yest: 'Dün', d3: '3 gün önce', w1: '1 hafta önce', m1: '1 ay önce', m3: '3 ay önce', start: 'Başlat', pickC: 'Mumu grafikte seç', hintRp: 'Başlamak istediğiniz muma dokunun', rpEnd: 'Son muma ulaşıldı', rpNo: 'Bu tarih için veri yok', buy: 'Al', sell: 'Sat', closeP: 'Kapat', tot: 'Toplam' },
+    ru: { bt: 'Тестер стратегий (авто)', circ: 'Круг', lng: 'Длинная позиция', sht: 'Короткая позиция', hintC: 'Ведите пальцем в любом месте, чтобы двигать курсор, коснитесь, чтобы поставить точку', hintPt2: 'Поставьте вторую точку', hintP2: 'Поставьте тейк-профит (TP)', hintP3: 'Поставьте стоп-лосс (SL)', rpT: 'Ручной бэктест (Replay)', rpD: 'Выберите день, к которому вернуться. График обрежется там, а затем вы добавляете свечи по одной и проверяете свою стратегию.', yest: 'Вчера', d3: '3 дня назад', w1: 'Неделю назад', m1: 'Месяц назад', m3: '3 месяца назад', start: 'Начать', pickC: 'Выбрать свечу на графике', hintRp: 'Коснитесь свечи, с которой начать', rpEnd: 'Достигнута последняя свеча', rpNo: 'Нет данных за эту дату', buy: 'Купить', sell: 'Продать', closeP: 'Закрыть', tot: 'Итого' },
+    zh: { bt: '策略测试（自动）', circ: '圆形', lng: '多头仓位', sht: '空头仓位', hintC: '在任意位置拖动来移动光标，轻点放置点', hintPt2: '放置第二个点', hintP2: '放置止盈 (TP)', hintP3: '放置止损 (SL)', rpT: '手动回测（回放）', rpD: '选择要回到的日期。图表会在那里截断，然后逐根添加K线来测试你的策略。', yest: '昨天', d3: '3天前', w1: '1周前', m1: '1个月前', m3: '3个月前', start: '开始', pickC: '在图表上选择K线', hintRp: '点按要开始的K线', rpEnd: '已到最后一根K线', rpNo: '该日期没有数据', buy: '买入', sell: '卖出', closeP: '平仓', tot: '合计' },
+    hi: { bt: 'स्ट्रैटेजी टेस्टर (ऑटो)', circ: 'वृत्त', lng: 'लॉन्ग पोज़िशन', sht: 'शॉर्ट पोज़िशन', hintC: 'कर्सर हिलाने के लिए कहीं भी उँगली खींचें, बिंदु रखने के लिए हल्का टैप करें', hintPt2: 'दूसरा बिंदु रखें', hintP2: 'टेक प्रॉफ़िट (TP) रखें', hintP3: 'स्टॉप लॉस (SL) रखें', rpT: 'मैनुअल बैकटेस्ट (रीप्ले)', rpD: 'जिस दिन पर लौटना है वह चुनें। चार्ट वहीं कट जाएगा, फिर आप एक-एक कैंडल जोड़कर अपनी रणनीति जाँचें।', yest: 'कल', d3: '3 दिन पहले', w1: '1 हफ़्ता पहले', m1: '1 महीना पहले', m3: '3 महीने पहले', start: 'शुरू करें', pickC: 'चार्ट पर कैंडल चुनें', hintRp: 'जिस कैंडल से शुरू करना है उस पर टैप करें', rpEnd: 'आख़िरी कैंडल आ गई', rpNo: 'इस तारीख़ का डेटा नहीं मिला', buy: 'खरीदें', sell: 'बेचें', closeP: 'बंद करें', tot: 'कुल' },
+    id: { bt: 'Penguji strategi (otomatis)', circ: 'Lingkaran', lng: 'Posisi beli', sht: 'Posisi jual', hintC: 'Geser di mana saja untuk memindahkan kursor, ketuk untuk menaruh titik', hintPt2: 'Taruh titik kedua', hintP2: 'Taruh take profit (TP)', hintP3: 'Taruh stop loss (SL)', rpT: 'Backtest manual (Replay)', rpD: 'Pilih hari yang ingin dituju. Grafik dipotong di sana, lalu tambahkan candle satu per satu untuk menguji strategi Anda.', yest: 'Kemarin', d3: '3 hari lalu', w1: '1 minggu lalu', m1: '1 bulan lalu', m3: '3 bulan lalu', start: 'Mulai', pickC: 'Pilih candle di grafik', hintRp: 'Ketuk candle awal', rpEnd: 'Sudah di candle terakhir', rpNo: 'Tidak ada data untuk tanggal ini', buy: 'Beli', sell: 'Jual', closeP: 'Tutup', tot: 'Total' }
+  };
+  Object.keys(T4).forEach(function (k) { for (var j in T4[k]) T[k][j] = T4[k][j]; });
   var LANG = lsGet('lang', 'ar'); if (!T[LANG]) LANG = 'ar';
   function tx(k) { return (T[LANG] && T[LANG][k]) || T.en[k] || k; }
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
@@ -114,6 +129,7 @@
     $('t-watch').textContent = tx('tabWatch'); $('t-chart').textContent = tx('tabChart'); $('t-explore').textContent = tx('tabExplore');
     $('t-community').textContent = tx('tabComm'); $('t-menu').textContent = tx('tabMenu');
     $('exh').textContent = tx('tabExplore'); $('cmh').textContent = tx('tabComm'); $('mh').textContent = tx('tabMenu');
+    $('rpbuy').textContent = tx('buy'); $('rpsell').textContent = tx('sell'); $('rpcl').textContent = tx('closeP');
     $('soon').textContent = tx('soon'); $('commd').textContent = tx('commD'); $('disc').textContent = tx('disc');
   }
   function openLang() {
@@ -393,7 +409,9 @@
     if (!on && tool) setTool(null);
     buildTools(); fit();
   }
-  var tool = null, TOOLS = [['tl', tx('tl')], ['hl', tx('hl')], ['rect', tx('rect')], ['fib', tx('fib')]];
+  var tool = null, TOOLS = [['tl', tx('tl')], ['hl', tx('hl')], ['rect', tx('rect')], ['circ', '◯ ' + tx('circ')], ['fib', tx('fib')], ['long', '▲ ' + tx('lng')], ['short', '▼ ' + tx('sht')]];
+  var NPTS = { hl: 1, tl: 2, rect: 2, circ: 2, fib: 2, long: 3, short: 3 };
+  var cursor = null, pts = [], drag = null;
   function buildTools() {
     var box = $('tools'); box.innerHTML = '';
     TOOLS.forEach(function (t) {
@@ -402,13 +420,53 @@
       box.appendChild(b);
     });
   }
+  function toolHint() {
+    if (!tool) return '';
+    if (tool === 'rpsel') return tx('hintRp');
+    if (!pts.length) return tx('hintC');
+    if (tool === 'long' || tool === 'short') return pts.length === 1 ? tx('hintP2') : tx('hintP3');
+    return tx('hintPt2');
+  }
   function setTool(t) {
-    tool = t; draft = null; dirty = true;
+    tool = t; draft = null; pts = []; drag = null; dirty = true;
     $('ov').style.pointerEvents = t ? 'auto' : 'none';
+    if (t && t !== 'rpsel' && chart) {
+      // start the cursor near the last price, a bit left of the last candle
+      var W = chart.timeScale().width(), H = paneH(), y = bars.length ? candle.priceToCoordinate(bars[bars.length - 1].close) : null;
+      cursor = { x: W * 0.6, y: y == null ? H / 2 : Math.max(20, Math.min(H - 20, y)) };
+    }
     var hb = $('hintbar');
     hb.style.display = t ? 'block' : 'none';
-    hb.textContent = t === 'hl' ? tx('hintH') : t ? tx('hintD') : '';
+    hb.textContent = toolHint();
     buildTools(); fit();
+  }
+  function cursorPt() {
+    if (!cursor) return null;
+    var lg = chart.timeScale().coordinateToLogical(cursor.x), p = candle.coordinateToPrice(cursor.y);
+    if (lg == null || p == null) return null;
+    return { t: idxToTime(lg), p: p };
+  }
+  function finishShape(P) {
+    if (tool === 'hl') return { type: 'hl', p: P[0].p };
+    if (NPTS[tool] === 2) return { type: tool, a: P[0], b: P[1] };
+    var endT = P[1] ? P[1].t : P[0].t;
+    if (endT <= P[0].t + step()) endT = P[0].t + 20 * step();
+    var tp = P[1].p, sl = P[2] ? P[2].p : P[0].p - (tp - P[0].p);
+    return { type: tool, a: P[0], b: { t: endT }, tp: tp, sl: sl };
+  }
+  function buildDraft() {
+    if (!tool || tool === 'rpsel') return null;
+    var c = cursorPt(); if (!c) return null;
+    var P = pts.concat([c]);
+    if (tool === 'hl') return finishShape(P);
+    if (P.length < 2) return null;
+    return finishShape(P);
+  }
+  function placePoint() {
+    var c = cursorPt(); if (!c) return;
+    pts.push(c);
+    if (pts.length >= NPTS[tool]) { drawings.push(finishShape(pts)); saveDraw(); setTool(null); return; }
+    $('hintbar').textContent = toolHint(); dirty = true;
   }
   function openInd() {
     var h = '<h2>' + tx('indT') + '</h2>';
@@ -542,6 +600,7 @@
     var m = cur.m, tf = cur.tf, my = token; if (!m) return;
     status('...'); $('big').textContent = '...'; if (btRes) closeBT();
     drawings = lsGet(dkey(), []); draft = null; dirty = true;
+    if (rp) { startReplay(rp.all[rp.i].time + TFSEC[rp.tf] - 1, null, rp.m === mk(m)); return; }
     if (m.src === 'b') {
       fetch(REST + '/api/v3/klines?symbol=' + m.s + '&interval=' + tf + '&limit=500').then(function (r) { return r.json(); }).then(function (d) {
         if (my !== token) return;
@@ -622,13 +681,33 @@
     var cv = $('ov'), ctx = cv.getContext('2d'), dpr = window.devicePixelRatio || 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
+    try { ctx.direction = 'ltr'; } catch (e) {} ctx.textAlign = 'left';
     var W = chart.timeScale().width(), H = paneH();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
-    var all = drawings.concat(draft ? [draft] : []);
+    var dr = buildDraft(), all = drawings.concat(dr ? [dr] : []);
     all.forEach(function (d) { drawOne(ctx, d, W); });
+    pts.forEach(function (p) { var q = toXY(p); if (q) dot(ctx, q, '#ffffff'); });
+    if (tool && tool !== 'rpsel' && cursor) drawCursor(ctx, W, H);
+    ctx.restore();
+  }
+  function drawCursor(ctx, W, H) {
+    var x = cursor.x, y = cursor.y;
+    ctx.strokeStyle = 'rgba(230,233,240,.55)'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); ctx.setLineDash([]);
+    // price label on the right edge
+    var p = candle.coordinateToPrice(y);
+    if (p != null) {
+      var s = fmt(p); ctx.font = 'bold 11px sans-serif'; var tw = ctx.measureText(s).width + 10;
+      ctx.fillStyle = '#2962ff'; ctx.fillRect(W - tw, y - 9, tw, 18); ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(s, W - tw + 5, y);
+    }
+    // mouse-pointer arrow with its tip on the point
+    ctx.save(); ctx.translate(x, y); ctx.scale(1.25, 1.25);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 17); ctx.lineTo(4.2, 13); ctx.lineTo(7.2, 19.6); ctx.lineTo(10, 18.4); ctx.lineTo(7.1, 11.9); ctx.lineTo(12.6, 11.9); ctx.closePath();
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.restore();
   }
   function dot(ctx, p, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 6.2832); ctx.fill(); }
+  function tX(t) { return chart.timeScale().logicalToCoordinate(timeToIdx(t)); }
   function drawOne(ctx, d, W) {
     ctx.lineWidth = 2; ctx.font = '11px sans-serif'; ctx.textBaseline = 'bottom';
     if (d.type === 'hl') {
@@ -636,6 +715,7 @@
       ctx.strokeStyle = '#ffb300'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       ctx.fillStyle = '#ffb300'; ctx.fillText(fmt(d.p), 6, y - 3); return;
     }
+    if (d.type === 'long' || d.type === 'short') { drawPos(ctx, d); return; }
     var a = toXY(d.a), b = toXY(d.b); if (!a || !b) return;
     if (d.type === 'tl') {
       ctx.strokeStyle = '#2962ff'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
@@ -643,6 +723,10 @@
     } else if (d.type === 'rect') {
       ctx.fillStyle = 'rgba(41,98,255,.15)'; ctx.strokeStyle = '#2962ff';
       ctx.fillRect(a.x, a.y, b.x - a.x, b.y - a.y); ctx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
+    } else if (d.type === 'circ') {
+      var r = Math.hypot(b.x - a.x, b.y - a.y);
+      ctx.fillStyle = 'rgba(224,64,251,.12)'; ctx.strokeStyle = '#e040fb';
+      ctx.beginPath(); ctx.arc(a.x, a.y, r, 0, 6.2832); ctx.fill(); ctx.stroke();
     } else if (d.type === 'fib') {
       var L = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1], C = ['#8b93a7', '#f44336', '#ff9800', '#4caf50', '#26a69a', '#2196f3', '#8b93a7'];
       var x1 = Math.min(a.x, b.x);
@@ -654,6 +738,22 @@
       ctx.strokeStyle = 'rgba(139,147,167,.6)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
       dot(ctx, a, '#8b93a7'); dot(ctx, b, '#8b93a7');
     }
+  }
+  // long / short position: entry, take profit, stop loss, risk:reward
+  function drawPos(ctx, d) {
+    var x1 = tX(d.a.t), x2 = tX(d.b.t), ye = candle.priceToCoordinate(d.a.p), yt = candle.priceToCoordinate(d.tp), ys = candle.priceToCoordinate(d.sl);
+    if (x1 == null || x2 == null || ye == null || yt == null || ys == null) return;
+    var L = Math.min(x1, x2), w = Math.max(16, Math.abs(x2 - x1)), dir = d.type === 'long' ? 1 : -1, e = d.a.p;
+    ctx.fillStyle = 'rgba(38,166,154,.28)'; ctx.fillRect(L, Math.min(ye, yt), w, Math.abs(yt - ye));
+    ctx.fillStyle = 'rgba(239,83,80,.28)'; ctx.fillRect(L, Math.min(ye, ys), w, Math.abs(ys - ye));
+    ctx.strokeStyle = '#8b93a7'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(L, ye); ctx.lineTo(L + w, ye); ctx.stroke();
+    var tpP = dir * (d.tp - e) / e * 100, slP = dir * (d.sl - e) / e * 100, rr = Math.abs(d.sl - e) > 0 ? Math.abs(d.tp - e) / Math.abs(d.sl - e) : 0;
+    ctx.font = 'bold 11px sans-serif'; ctx.fillStyle = '#fff';
+    function lab(txt, y, above) { ctx.textBaseline = above ? 'bottom' : 'top'; ctx.fillText(txt, L + 4, above ? y - 3 : y + 3); }
+    lab('TP ' + fmt(d.tp) + '  ' + (tpP >= 0 ? '+' : '') + tpP.toFixed(2) + '%', yt, yt < ye);
+    lab('SL ' + fmt(d.sl) + '  ' + (slP >= 0 ? '+' : '') + slP.toFixed(2) + '%', ys, ys < ye);
+    ctx.textBaseline = 'bottom'; ctx.fillStyle = '#e6e9f0';
+    ctx.fillText((dir === 1 ? '▲ ' : '▼ ') + fmt(e) + '   R:R ' + rr.toFixed(2), L + 4, (yt < ye) === (ys < ye) ? ye - 3 : (yt < ye ? ye + 15 : ye - 3));
   }
   function frame() {
     raf = requestAnimationFrame(frame);
@@ -667,30 +767,32 @@
     var rc = $('ov').getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
     var lg = chart.timeScale().coordinateToLogical(x), p = candle.coordinateToPrice(y);
     if (lg == null || p == null || y > paneH()) return null;
-    return { t: idxToTime(lg), p: p, x: x, y: y };
+    return { t: idxToTime(lg), p: p, x: x, y: y, lg: lg };
   }
   (function bindOverlay() {
     var ov = $('ov');
     ov.addEventListener('pointerdown', function (e) {
       if (!tool || !bars.length) return; e.preventDefault();
-      var p = evPt(e); if (!p) return;
-      if (tool === 'hl') { drawings.push({ type: 'hl', p: p.p }); saveDraw(); setTool(null); return; }
-      draft = { type: tool, a: { t: p.t, p: p.p }, b: { t: p.t, p: p.p }, sx: p.x, sy: p.y };
+      if (tool === 'rpsel') {
+        var p = evPt(e); if (!p) return;
+        var i = Math.max(0, Math.min(bars.length - 2, Math.round(p.lg)));
+        setTool(null); startReplay(bars[i].time, null, false); return;
+      }
+      if (!cursor) return;
+      drag = { fx: e.clientX, fy: e.clientY, cx: cursor.x, cy: cursor.y, moved: false };
       try { ov.setPointerCapture(e.pointerId); } catch (x) {}
-      dirty = true;
     });
     ov.addEventListener('pointermove', function (e) {
-      if (!draft) return; e.preventDefault();
-      var p = evPt(e); if (!p) return; draft.b = { t: p.t, p: p.p }; draft.ex = p.x; draft.ey = p.y; dirty = true;
+      if (!drag) return; e.preventDefault();
+      var dx = e.clientX - drag.fx, dy = e.clientY - drag.fy;
+      if (Math.hypot(dx, dy) > 6) drag.moved = true;
+      var W = chart.timeScale().width(), H = paneH();
+      cursor.x = Math.max(0, Math.min(W - 1, drag.cx + dx)); cursor.y = Math.max(0, Math.min(H - 1, drag.cy + dy));
+      dirty = true;
     });
-    function end() {
-      if (!draft) return;
-      var moved = Math.hypot((draft.ex || draft.sx) - draft.sx, (draft.ey || draft.sy) - draft.sy) > 8;
-      if (moved) { drawings.push({ type: draft.type, a: draft.a, b: draft.b }); saveDraw(); }
-      draft = null; setTool(null);
-    }
+    function end() { if (!drag) return; var tap = !drag.moved; drag = null; if (tap) placePoint(); dirty = true; }
     ov.addEventListener('pointerup', end);
-    ov.addEventListener('pointercancel', end);
+    ov.addEventListener('pointercancel', function () { drag = null; });
   })();
 
   // ---------- explore ----------
@@ -757,7 +859,7 @@
   }
   function updateCountdown() {
     var el = $('cd');
-    if (!cdOn || !bars.length || !chart) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
+    if (!cdOn || rp || !bars.length || !chart) { if (el.style.display !== 'none') el.style.display = 'none'; return; }
     var last = bars[bars.length - 1], y = candle.priceToCoordinate(last.close);
     if (y == null) { el.style.display = 'none'; return; }
     var t = cdText(); if (t !== cdLast) { el.textContent = t; cdLast = t; }
@@ -1007,6 +1109,7 @@
   function btData(N) {
     var m = cur.m, tf = cur.tf, my = token;
     if (!m) return Promise.reject(new Error('-'));
+    if (rp) return Promise.resolve(bars.slice(-N));
     if (bars.length >= N || (bars.length && N <= 500)) return Promise.resolve(bars.slice(-N));
     var p;
     if (m.src === 'b') {
@@ -1109,15 +1212,137 @@
       });
       mks.sort(function (a, b) { return a.time - b.time; });
     }
-    try { if (!btMk) btMk = LW.createSeriesMarkers(candle, mks); else btMk.setMarkers(mks); } catch (e) {}
+    setMarks(mks);
   }
+  function setMarks(mks) { if (!LW.createSeriesMarkers) return; try { if (!btMk) btMk = LW.createSeriesMarkers(candle, mks); else btMk.setMarkers(mks); } catch (e) {} }
   function closeBT() { btRes = null; $('btp').style.display = 'none'; setBTMarkers(null); fit(); }
-  $('btx').onclick = closeBT; $('bte').onclick = openBT; $('ibb').onclick = openBT;
+  $('btx').onclick = closeBT; $('bte').onclick = openBT;
+
+  // ---------- bar replay (manual backtest) ----------
+  var rp = null, SPEEDS = [1, 2, 5, 10];
+  function localInput(t) { var d = new Date(t * 1000); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function openReplay() {
+    var now = Math.floor(Date.now() / 1000);
+    var h = '<h2>⏪ ' + tx('rpT') + ' <span class="nm num" style="font-size:13px">' + (cur.m ? cur.m.l + ' · ' + cur.tf : '') + '</span></h2><p>' + tx('rpD') + '</p><div class="chips" style="direction:inherit">';
+    [['yest', 1], ['d3', 3], ['w1', 7], ['m1', 30], ['m3', 90]].forEach(function (x) { h += '<button class="chip rpc" data-d="' + x[1] + '">' + tx(x[0]) + '</button>'; });
+    h += '</div><div class="line"><input type="datetime-local" id="rpd" value="' + localInput(now - 86400) + '"><button class="btn" id="rpgo">' + tx('start') + '</button></div>' +
+      '<div class="msg" id="rpm"></div><button class="btn g" id="rppk" style="width:100%">👆 ' + tx('pickC') + '</button>';
+    openSheet(h, function (sh) {
+      var msg = sh.querySelector('#rpm');
+      function go(t) { msg.style.color = 'var(--sub)'; msg.textContent = '...'; startReplay(t, msg, false); }
+      sh.querySelectorAll('.rpc').forEach(function (b) { b.onclick = function () { go(now - +b.dataset.d * 86400); }; });
+      sh.querySelector('#rpgo').onclick = function () { var v = sh.querySelector('#rpd').value; var t = Math.floor(new Date(v).getTime() / 1000); if (isFinite(t)) go(t); };
+      sh.querySelector('#rppk').onclick = function () { closeSheet(); if (rp) rpPause(); setTool('rpsel'); };
+    });
+  }
+  function kl(m, tf, q) {
+    return fetch(REST + '/api/v3/klines?symbol=' + m.s + '&interval=' + tf + q).then(function (r) { return r.json(); }).then(function (d) {
+      if (!Array.isArray(d)) throw new Error(tx('loadErr'));
+      return d.map(function (k) { return { time: Math.floor(k[0] / 1000), open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] }; });
+    });
+  }
+  function utcStr(t) { return new Date(t * 1000).toISOString().slice(0, 19).replace('T', ' '); }
+  // 300 bars before the start point + up to 3000 bars after it
+  function fetchRange(m, tf, t) {
+    var st = TFSEC[tf];
+    if (m.src === 'b') {
+      return kl(m, tf, '&limit=300&endTime=' + (t * 1000)).then(function (before) {
+        return (function more(acc, from, n) {
+          if (n >= 3 || from * 1000 > Date.now()) return acc;
+          return kl(m, tf, '&limit=1000&startTime=' + (from * 1000)).then(function (a) {
+            acc = acc.concat(a); return a.length < 1000 ? acc : more(acc, a[a.length - 1].time + 1, n + 1);
+          });
+        })([], t + 1, 0).then(function (after) {
+          var seen = {}, out = [];
+          before.concat(after).forEach(function (b) { if (!seen[b.time]) { seen[b.time] = 1; out.push(b); } });
+          return out.sort(function (a, b) { return a.time - b.time; });
+        });
+      });
+    }
+    var key = getKey(); if (!key) return Promise.reject(new Error(tx('needKeyChart')));
+    var url = TD + '/time_series?symbol=' + tdSym(m.s) + '&interval=' + TDTF[tf] + '&outputsize=5000&order=asc&timezone=UTC' +
+      '&start_date=' + encodeURIComponent(utcStr(t - 300 * st)) + '&end_date=' + encodeURIComponent(utcStr(Math.min(Date.now() / 1000, t + 3000 * st))) + '&apikey=' + encodeURIComponent(key);
+    return tdWait(1).then(function () { return fetch(url); }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.values) throw new Error(d.message || tx('rpNo'));
+      return d.values.map(function (v) {
+        var dt = v.datetime.length === 10 ? v.datetime + 'T00:00:00Z' : v.datetime.replace(' ', 'T') + 'Z';
+        return { time: Math.floor(Date.parse(dt) / 1000), open: +v.open, high: +v.high, low: +v.low, close: +v.close, volume: +(v.volume || 0) };
+      });
+    });
+  }
+  function startReplay(t, msgEl, keep) {
+    var m = cur.m, tf = cur.tf; if (!m) return;
+    stopLive(); var my = token; if (btRes) closeBT();
+    if (rp) { clearInterval(rp.timer); rp.play = false; }
+    status('⏪ ...', '#f0c75e');
+    fetchRange(m, tf, t).then(function (all) {
+      if (my !== token) return;
+      var i = -1; for (var k = 0; k < all.length; k++) if (all[k].time <= t) i = k;
+      if (i < 1 || i >= all.length - 1) throw new Error(tx('rpNo'));
+      var old = rp;
+      rp = { all: all, i: i, tf: tf, m: mk(m), play: false, timer: null, sp: old ? old.sp : 0,
+        pos: keep && old ? old.pos : null, closed: keep && old ? old.closed : [] };
+      closeSheet(); setBars(all.slice(0, i + 1));
+      $('rpb').style.display = 'flex'; status('⏪ Replay', '#f0c75e'); rpUI(); fit();
+    }).catch(function (e) {
+      if (my !== token) return;
+      var s = String(e && e.message || e);
+      if (msgEl) { msgEl.style.color = 'var(--dn)'; msgEl.textContent = s; }
+      status(s, 'var(--dn)');
+      if (!rp && !msgEl) loadChart();
+    });
+  }
+  function rpStep() {
+    if (!rp) return false;
+    if (rp.i >= rp.all.length - 1) { rpPause(); status(tx('rpEnd'), '#f0c75e'); return false; }
+    rp.i++; applyBar(rp.all[rp.i]); rpUI(); return true;
+  }
+  function rpPause() { if (!rp) return; rp.play = false; clearInterval(rp.timer); rpUI(); }
+  function rpRun() { clearInterval(rp.timer); rp.timer = setInterval(rpStep, 1000 / SPEEDS[rp.sp]); }
+  function rpToggle() { if (!rp) return; rp.play = !rp.play; if (rp.play) rpRun(); else clearInterval(rp.timer); rpUI(); }
+  function rpSpeed() { if (!rp) return; rp.sp = (rp.sp + 1) % SPEEDS.length; if (rp.play) rpRun(); rpUI(); }
+  function rpLast() { return rp.all[rp.i]; }
+  function rpPnl(p, px) { return p.dir * (px - p.ep) / p.ep * 100; }
+  function rpTrade(dir) {
+    if (!rp) return; var b = rpLast();
+    if (rp.pos && rp.pos.dir === dir) return;
+    if (rp.pos) rpClose();
+    rp.pos = { dir: dir, ep: b.close, et: b.time }; rpUI();
+  }
+  function rpClose() {
+    if (!rp || !rp.pos) return; var b = rpLast(), p = rp.pos;
+    rp.closed.push({ dir: p.dir, ep: p.ep, et: p.et, xp: b.close, xt: b.time, pct: rpPnl(p, b.close) });
+    rp.pos = null; rpUI();
+  }
+  function rpUI() {
+    if (!rp) return;
+    var b = rpLast();
+    $('rpdt').textContent = '⏪ ' + fdt(b.time);
+    $('rppy').textContent = rp.play ? '⏸' : '▶';
+    $('rpsp').textContent = SPEEDS[rp.sp] + 'x';
+    var tot = rp.closed.reduce(function (a, x) { return a + x.pct; }, 0), wins = rp.closed.filter(function (x) { return x.pct > 0; }).length, h = '';
+    if (rp.pos) { var pl = rpPnl(rp.pos, b.close); h += '<span><span class="' + (rp.pos.dir === 1 ? 'up' : 'dn') + '">' + (rp.pos.dir === 1 ? tx('buy') : tx('sell')) + '</span> <span class="num">' + fmt(rp.pos.ep) + '</span> <b class="num ' + (pl >= 0 ? 'up' : 'dn') + '">' + pctS(pl) + '</b></span><span>·</span>'; }
+    h += '<span>' + tx('tot') + ' <b class="num ' + (tot >= 0 ? 'up' : 'dn') + '">' + pctS(tot) + '</b> <span class="num">(' + wins + '/' + rp.closed.length + ')</span></span>';
+    $('rppl').innerHTML = h;
+    $('rpcl').disabled = !rp.pos; $('rpcl').style.opacity = rp.pos ? 1 : 0.4;
+    // trade markers
+    var mks = [];
+    rp.closed.concat(rp.pos ? [rp.pos] : []).forEach(function (x) {
+      mks.push({ time: x.et, position: x.dir === 1 ? 'belowBar' : 'aboveBar', color: x.dir === 1 ? '#26a69a' : '#ef5350', shape: x.dir === 1 ? 'arrowUp' : 'arrowDown', text: x.dir === 1 ? tx('buy') : tx('sell') });
+      if (x.xt) mks.push({ time: x.xt, position: x.dir === 1 ? 'aboveBar' : 'belowBar', color: x.pct >= 0 ? '#4fc3f7' : '#ff9800', shape: 'circle', text: pctS(x.pct) });
+    });
+    mks.sort(function (a, c) { return a.time - c.time; });
+    setMarks(mks);
+  }
+  function rpExit() { if (!rp) return; clearInterval(rp.timer); rp = null; $('rpb').style.display = 'none'; setMarks([]); fit(); loadChart(); }
+  $('ibr').onclick = openReplay; $('rpx').onclick = rpExit; $('rppy').onclick = rpToggle; $('rpst').onclick = function () { rpPause(); rpStep(); };
+  $('rpsp').onclick = rpSpeed; $('rpbk').onclick = function () { rpPause(); openReplay(); };
+  $('rpbuy').onclick = function () { rpTrade(1); }; $('rpsell').onclick = function () { rpTrade(-1); }; $('rpcl').onclick = rpClose;
 
   // ---------- routing (#watch #chart #c-b-BTCUSDT #explore #community #menu) ----------
   var VIEWS = { watch: 'listv', chart: 'chartv', explore: 'explorev', community: 'commv', menu: 'menuv' };
   function show(v) {
-    if (view === 'chart' && v !== 'chart') { stopLive(); cancelAnimationFrame(raf); }
+    if (view === 'chart' && v !== 'chart') { stopLive(); cancelAnimationFrame(raf); if (rp) rpPause(); }
     view = v;
     Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).style.display = k === v ? 'flex' : 'none'; });
     document.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.t === v); });
